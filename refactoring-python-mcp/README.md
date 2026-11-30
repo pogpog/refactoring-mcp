@@ -11,7 +11,7 @@ An MCP server that gives AI agents searchable access to a refactoring knowledge 
 
 ```bash
 claude mcp add --scope user refactoring-python -- \
-  uvx --from git+https://github.com/pogpog/refactoring-python-mcp refactoring-python-mcp
+  uvx --from "git+https://github.com/pogpog/refactoring-mcp#subdirectory=refactoring-python-mcp" refactoring-python-mcp
 ```
 
 Restart Claude Code to pick up the server. Before using it for the first time, read [First run](#first-run).
@@ -27,7 +27,7 @@ Add this to the client's JSON config:
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/pogpog/refactoring-python-mcp",
+        "git+https://github.com/pogpog/refactoring-mcp#subdirectory=refactoring-python-mcp",
         "refactoring-python-mcp"
       ]
     }
@@ -40,16 +40,16 @@ Add this to the client's JSON config:
 Install it permanently with pipx. This puts `refactoring-python-mcp` and `refactoring-python-mcp-index` on your `PATH`:
 
 ```bash
-pipx install git+https://github.com/pogpog/refactoring-python-mcp
+pipx install "git+https://github.com/pogpog/refactoring-mcp#subdirectory=refactoring-python-mcp"
 claude mcp add --scope user refactoring-python -- refactoring-python-mcp
 ```
 
 Run it from a local clone:
 
 ```bash
-git clone https://github.com/pogpog/refactoring-python-mcp.git
+git clone https://github.com/pogpog/refactoring-mcp.git
 claude mcp add --scope user refactoring-python -- \
-  uvx --from /path/to/refactoring-python-mcp refactoring-python-mcp
+  uvx --from /path/to/refactoring-mcp/refactoring-python-mcp refactoring-python-mcp
 ```
 
 The package is not on PyPI yet. Once it is published, the short forms `uvx refactoring-python-mcp` and `pipx install refactoring-python-mcp` will work.
@@ -64,7 +64,7 @@ The first launch is slow, so do it once before your MCP client needs the server:
 To get both out of the way, build the index ahead of time:
 
 ```bash
-uvx --from git+https://github.com/pogpog/refactoring-python-mcp refactoring-python-mcp-index
+uvx --from "git+https://github.com/pogpog/refactoring-mcp#subdirectory=refactoring-python-mcp" refactoring-python-mcp-index
 ```
 
 ## Updating
@@ -73,7 +73,7 @@ uvx caches the build from GitHub, so it keeps running the version it first insta
 
 ```bash
 uvx --refresh-package refactoring-python-mcp \
-  --from git+https://github.com/pogpog/refactoring-python-mcp refactoring-python-mcp-index
+  --from "git+https://github.com/pogpog/refactoring-mcp#subdirectory=refactoring-python-mcp" refactoring-python-mcp-index
 ```
 
 Then restart your MCP client. With pipx, run `pipx upgrade refactoring-python-mcp` instead.
@@ -111,13 +111,13 @@ Pass these through your MCP client. For example, with Claude Code:
 claude mcp add --scope user refactoring-python \
   -e REFACTORING_PYTHON_MCP_VAULT_DIR=/path/to/vault \
   -e REFACTORING_PYTHON_MCP_INDEX_DIR=~/.cache/refactoring-python-mcp-myvault \
-  -- uvx --from git+https://github.com/pogpog/refactoring-python-mcp refactoring-python-mcp
+  -- uvx --from "git+https://github.com/pogpog/refactoring-mcp#subdirectory=refactoring-python-mcp" refactoring-python-mcp
 ```
 
 The index stores a fingerprint of the vault's contents and the embedding model. It is rebuilt automatically when the markdown files change, when an update changes the bundled pages, or when you point the server at a different vault. To force a rebuild:
 
 ```bash
-uvx --from git+https://github.com/pogpog/refactoring-python-mcp refactoring-python-mcp-index --force
+uvx --from "git+https://github.com/pogpog/refactoring-mcp#subdirectory=refactoring-python-mcp" refactoring-python-mcp-index --force
 ```
 
 If you use more than one vault, give each its own `REFACTORING_PYTHON_MCP_INDEX_DIR`. Otherwise they keep overwriting each other's index.
@@ -136,8 +136,8 @@ The index is built the first time it is needed and then loaded from disk. It liv
 ## Development
 
 ```bash
-git clone https://github.com/pogpog/refactoring-python-mcp.git
-cd refactoring-python-mcp
+git clone https://github.com/pogpog/refactoring-mcp.git
+cd refactoring-mcp/refactoring-python-mcp
 uv build                                                                     # dist/*.whl and *.tar.gz
 uvx --refresh-package refactoring-python-mcp --from . refactoring-python-mcp   # run local edits
 ```
@@ -150,6 +150,8 @@ Things to know:
 - **Keep stdout clean.** The server communicates with the client over stdout, so log to stderr. A stray `print()` corrupts the protocol.
 
 ## Project structure
+
+This server lives in the `refactoring-python-mcp/` directory of the [refactoring-mcp](https://github.com/pogpog/refactoring-mcp) repository, alongside the PHP and JavaScript versions.
 
 ```text
 refactoring-python-mcp/

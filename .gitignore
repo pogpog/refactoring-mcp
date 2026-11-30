@@ -1,9 +1,3 @@
-__pycache__/
-*.egg-info/
-.venv/
-dist/
-build/
-
-
 .serena/
 CLAUDE.md
+markdown/
