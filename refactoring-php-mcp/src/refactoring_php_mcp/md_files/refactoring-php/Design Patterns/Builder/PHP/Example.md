@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Builder\Conceptual;
+namespace DesignPatterns\Builder\Conceptual;
 
 /**
  * The Builder interface specifies methods for creating the different parts of
@@ -224,7 +224,7 @@ One of the best applications of the **Builder** pattern is an SQL query builder.
 ```php
 <?php
 
-namespace RefactoringGuru\Builder\RealWorld;
+namespace DesignPatterns\Builder\RealWorld;
 
 /**
  * The Builder interface declares a set of methods to assemble an SQL query.

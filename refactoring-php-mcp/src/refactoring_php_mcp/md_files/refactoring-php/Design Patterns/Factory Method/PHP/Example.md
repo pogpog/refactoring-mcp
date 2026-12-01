@@ -9,7 +9,7 @@ date_created: 2026-11-27
 
 The Factory Method defines a method, which should be used for creating objects instead of using a direct constructor call (`new` operator). Subclasses can override this method to change the class of objects that will be created.
 
-> If you can’t figure out the difference between various factory patterns and concepts, then read our [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison).
+> If you can’t figure out the difference between various factory patterns and concepts, then read our Factory Comparison.
 
 **Complexity:** ★☆☆
 
@@ -36,7 +36,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\FactoryMethod\Conceptual;
+namespace DesignPatterns\FactoryMethod\Conceptual;
 
 /**
  * The Creator class declares the factory method that is supposed to return an
@@ -170,7 +170,7 @@ In this example, the **Factory Method** pattern provides an interface for creati
 ```php
 <?php
 
-namespace RefactoringGuru\FactoryMethod\RealWorld;
+namespace DesignPatterns\FactoryMethod\RealWorld;
 
 /**
  * The Creator declares a factory method that can be used as a substitution for

@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Facade\Conceptual;
+namespace DesignPatterns\Facade\Conceptual;
 
 /**
  * The Facade class provides a simple interface to the complex logic of one or
@@ -165,7 +165,7 @@ In this example, the Facade hides the complexity of the YouTube API and FFmpeg l
 ```php
 <?php
 
-namespace RefactoringGuru\Facade\RealWorld;
+namespace DesignPatterns\Facade\RealWorld;
 
 /**
  * The Facade provides a single method for downloading videos from YouTube. This

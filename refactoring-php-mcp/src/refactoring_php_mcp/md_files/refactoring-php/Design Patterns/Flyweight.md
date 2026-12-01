@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, structural]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/flyweight
 ---
 
 # Flyweight
@@ -14,7 +13,7 @@ Cache
 
 **Flyweight** is a structural design pattern that lets you fit more objects into the available amount of RAM by sharing common parts of state between multiple objects instead of keeping all of the data in each object.
 
-![Flyweight design pattern](https://refactoring.guru/images/patterns/content/flyweight/flyweight.png?id=e34fbacb847dd609b5e68aaf252c4db0)
+![Flyweight design pattern](#)
 
 ## Problem
 
@@ -24,13 +23,13 @@ Upon its completion, you pushed the last commit, built the game and sent it to y
 
 The actual problem was related to your particle system. Each particle, such as a bullet, a missile or a piece of shrapnel was represented by a separate object containing plenty of data. At some point, when the carnage on a player’s screen reached its climax, newly created particles no longer fit into the remaining RAM, so the program crashed.
 
-![Flyweight pattern problem](https://refactoring.guru/images/patterns/diagrams/flyweight/problem-en.png?id=7cfc97e5bf1cb38274c93823447cf17e)
+![Flyweight pattern problem](#)
 
 ## Solution
 
 On closer inspection of the `Particle` class, you may notice that the color and sprite fields consume a lot more memory than other fields. What’s worse is that these two fields store almost identical data across all particles. For example, all bullets have the same color and sprite.
 
-![Flyweight pattern solution](https://refactoring.guru/images/patterns/diagrams/flyweight/solution1-en.png?id=4b962ce51832e49a24f16f36be79ec45)
+![Flyweight pattern solution](#)
 
 Other parts of a particle’s state, such as coordinates, movement vector and speed, are unique to each particle. After all, the values of these fields change over time. This data represents the always changing context in which the particle exists, while the color and sprite remain constant for each particle.
 
@@ -38,7 +37,7 @@ This constant data of an object is usually called the *intrinsic state*. It live
 
 The Flyweight pattern suggests that you stop storing the extrinsic state inside the object. Instead, you should pass this state to specific methods which rely on it. Only the intrinsic state stays within the object, letting you reuse it in different contexts. As a result, you’d need fewer of these objects since they only differ in the intrinsic state, which has much fewer variations than the extrinsic.
 
-![Flyweight pattern solution](https://refactoring.guru/images/patterns/diagrams/flyweight/solution3-en.png?id=e861e35c1214c46ac7333a127462de68)
+![Flyweight pattern solution](#)
 
 Let’s return to our game. Assuming that we had extracted the extrinsic state from our particle class, only three different objects would suffice to represent all particles in the game: a bullet, a missile, and a piece of shrapnel. As you’ve probably guessed by now, an object that only stores the intrinsic state is called a flyweight.
 
@@ -48,7 +47,7 @@ Where does the extrinsic state move to? Some class should still store it, right?
 
 In our case, that’s the main `Game` object that stores all particles in the `particles` field. To move the extrinsic state into this class, you need to create several array fields for storing coordinates, vectors, and speed of each individual particle. But that’s not all. You need another array for storing references to a specific flyweight that represents a particle. These arrays must be in sync so that you can access all data of a particle using the same index.
 
-![Flyweight pattern solution](https://refactoring.guru/images/patterns/diagrams/flyweight/solution2-en.png?id=3e4154df627d99ecd099e07301f8eb81)
+![Flyweight pattern solution](#)
 
 A more elegant solution is to create a separate context class that would store the extrinsic state along with reference to the flyweight object. This approach would require having just a single array in the container class.
 
@@ -66,8 +65,8 @@ There are several options where this method could be placed. The most obvious pl
 
 ## Structure
 
-![Structure of the Flyweight design pattern](https://refactoring.guru/images/patterns/diagrams/flyweight/structure.png?id=c1e7e1748f957a4792822f902bc1d420)
-![Structure of the Flyweight design pattern](https://refactoring.guru/images/patterns/diagrams/flyweight/structure-indexed.png?id=aa490792baa26b04464dacbc1f4a19cd)
+![Structure of the Flyweight design pattern](#)
+![Structure of the Flyweight design pattern](#)
 
 1.
    The Flyweight pattern is merely an optimization. Before applying it, make sure your program does have the RAM consumption problem related to having a massive number of similar objects in memory at the same time. Make sure that this problem can’t be solved in any other meaningful way.
@@ -86,7 +85,7 @@ There are several options where this method could be placed. The most obvious pl
 
 In this example, the **Flyweight** pattern helps to reduce memory usage when rendering millions of tree objects on a canvas.
 
-![Flyweight pattern example](https://refactoring.guru/images/patterns/diagrams/flyweight/example.png?id=0818d078c1a79f373e96397f37b7ee06)
+![Flyweight pattern example](#)
 
 The pattern extracts the repeating intrinsic state from a main `Tree` class and moves it into the flyweight class `TreeType`.
 
@@ -184,16 +183,14 @@ The benefit of applying the pattern depends heavily on how and where it’s used
 ## Relations with Other Patterns
 
 -
-  You can implement shared leaf nodes of the [Composite](https://refactoring.guru/design-patterns/composite) tree as [Flyweights](https://refactoring.guru/design-patterns/flyweight) to save some RAM.
+  You can implement shared leaf nodes of the [Composite](Composite.md) tree as [Flyweights](#) to save some RAM.
 -
-  [Flyweight](https://refactoring.guru/design-patterns/flyweight) shows how to make lots of little objects, whereas [Facade](https://refactoring.guru/design-patterns/facade) shows how to make a single object that represents an entire subsystem.
+  [Flyweight](#) shows how to make lots of little objects, whereas [Facade](Facade.md) shows how to make a single object that represents an entire subsystem.
 -
-  [Flyweight](https://refactoring.guru/design-patterns/flyweight) would resemble [Singleton](https://refactoring.guru/design-patterns/singleton) if you somehow managed to reduce all shared states of the objects to just one flyweight object. But there are two fundamental differences between these patterns:
+  [Flyweight](#) would resemble [Singleton](Singleton.md) if you somehow managed to reduce all shared states of the objects to just one flyweight object. But there are two fundamental differences between these patterns:
   1. There should be only one Singleton instance, whereas a *Flyweight* class can have multiple instances with different intrinsic states.
   2. The *Singleton* object can be mutable. Flyweight objects are immutable.
 
 ## Code Examples
-
-[![Flyweight in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/flyweight/csharp/example) [![Flyweight in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/flyweight/cpp/example) [![Flyweight in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/flyweight/go/example) [![Flyweight in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/flyweight/java/example) [![Flyweight in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/flyweight/php/example) [![Flyweight in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/flyweight/python/example) [![Flyweight in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/flyweight/ruby/example) [![Flyweight in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/flyweight/rust/example) [![Flyweight in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/flyweight/swift/example) [![Flyweight in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/flyweight/typescript/example)
 
 Internal examples for this pattern: [PHP example](Flyweight/PHP/Example.md)

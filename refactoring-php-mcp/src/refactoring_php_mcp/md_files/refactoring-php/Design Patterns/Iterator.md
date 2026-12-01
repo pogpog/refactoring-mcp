@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, behavioral]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/iterator
 ---
 
 # Iterator
@@ -10,13 +9,13 @@ source: https://refactoring.guru/design-patterns/iterator
 
 **Iterator** is a behavioral design pattern that lets you traverse elements of a collection without exposing its underlying representation (list, stack, tree, etc.).
 
-![Iterator design pattern](https://refactoring.guru/images/patterns/content/iterator/iterator-en.png?id=d19123d71d355d01b0ede4be173eb695)
+![Iterator design pattern](#)
 
 ## Problem
 
 Collections are one of the most used data types in programming. Nonetheless, a collection is just a container for a group of objects.
 
-![Various types of collections](https://refactoring.guru/images/patterns/diagrams/iterator/problem1.png?id=52ef2fe2d4920e3fed696c221fe757f2)
+![Various types of collections](#)
 *Various types of collections.*
 
 Most collections store their elements in simple lists. However, some of them are based on stacks, trees, graphs and other complex data structures.
@@ -25,7 +24,7 @@ But no matter how a collection is structured, it must provide some way of access
 
 This may sound like an easy job if you have a collection based on a list. You just loop over all of the elements. But how do you sequentially traverse elements of a complex data structure, such as a tree? For example, one day you might be just fine with depth-first traversal of a tree. Yet the next day you might require breadth-first traversal. And the next week, you might need something else, like random access to the tree elements.
 
-![Various traversal algorithms](https://refactoring.guru/images/patterns/diagrams/iterator/problem2.png?id=f9c1a746c787320291c85fdc2a314192)
+![Various traversal algorithms](#)
 *The same collection can be traversed in several different ways.*
 
 Adding more and more traversal algorithms to the collection gradually blurs its primary responsibility, which is efficient data storage. Additionally, some algorithms might be tailored for a specific application, so including them into a generic collection class would be weird.
@@ -36,7 +35,7 @@ On the other hand, the client code that’s supposed to work with various collec
 
 The main idea of the Iterator pattern is to extract the traversal behavior of a collection into a separate object called an *iterator*.
 
-![Iterators implement various traversal algorithms](https://refactoring.guru/images/patterns/diagrams/iterator/solution1.png?id=2f5fbcce6099d8ea09b2fbb83e3e7059)
+![Iterators implement various traversal algorithms](#)
 *Iterators implement various traversal algorithms. Several iterator objects can traverse the same collection at the same time.*
 
 In addition to implementing the algorithm itself, an iterator object encapsulates all of the traversal details, such as the current position and how many elements are left till the end. Because of this, several iterators can go through the same collection at the same time, independently of each other.
@@ -47,7 +46,7 @@ All iterators must implement the same interface. This makes the client code comp
 
 ## Real-World Analogy
 
-![Various ways to walk around Rome](https://refactoring.guru/images/patterns/content/iterator/iterator-comic-1-en.png?id=fa30f5a944179e6fb12203fef5d5ed9d)
+![Various ways to walk around Rome](#)
 *Various ways to walk around Rome.*
 
 You plan to visit Rome for a few days and visit all of its main sights and attractions. But once there, you could waste a lot of time walking in circles, unable to find even the Colosseum.
@@ -60,8 +59,8 @@ All of these options—the random directions born in your head, the smartphone n
 
 ## Structure
 
-![Structure of the Iterator design pattern](https://refactoring.guru/images/patterns/diagrams/iterator/structure.png?id=35ea851f8f6bbe51d79eb91e6e6519d0)
-![Structure of the Iterator design pattern](https://refactoring.guru/images/patterns/diagrams/iterator/structure-indexed.png?id=7bc28907ff6b480db6635a93ebaa10ff)
+![Structure of the Iterator design pattern](#)
+![Structure of the Iterator design pattern](#)
 
 1.
    The **Iterator** interface declares the operations required for traversing a collection: fetching the next element, retrieving the current position, restarting iteration, etc.
@@ -79,7 +78,7 @@ All of these options—the random directions born in your head, the smartphone n
 
 In this example, the **Iterator** pattern is used to walk through a special kind of collection which encapsulates access to Facebook’s social graph. The collection provides several iterators that can traverse profiles in various ways.
 
-![Structure of the Iterator pattern example](https://refactoring.guru/images/patterns/diagrams/iterator/example.png?id=f2a24ef3787bf80ed450709240506ff2)
+![Structure of the Iterator pattern example](#)
 *Example of iterating over social profiles.*
 
 The ‘friends’ iterator can be used to go over the friends of a given profile. The ‘colleagues’ iterator does the same, except it omits friends who don’t work at the same company as a target person. Both iterators implement a common interface which allows clients to fetch profiles without diving into implementation details such as authentication and sending REST requests.
@@ -227,16 +226,14 @@ The pattern provides a couple of generic interfaces for both collections and ite
 ## Relations with Other Patterns
 
 -
-  You can use [Iterators](https://refactoring.guru/design-patterns/iterator) to traverse [Composite](https://refactoring.guru/design-patterns/composite) trees.
+  You can use [Iterators](#) to traverse [Composite](Composite.md) trees.
 -
-  You can use [Factory Method](https://refactoring.guru/design-patterns/factory-method) along with [Iterator](https://refactoring.guru/design-patterns/iterator) to let collection subclasses return different types of iterators that are compatible with the collections.
+  You can use [Factory Method](Factory%20Method.md) along with [Iterator](#) to let collection subclasses return different types of iterators that are compatible with the collections.
 -
-  You can use [Memento](https://refactoring.guru/design-patterns/memento) along with [Iterator](https://refactoring.guru/design-patterns/iterator) to capture the current iteration state and roll it back if necessary.
+  You can use [Memento](Memento.md) along with [Iterator](#) to capture the current iteration state and roll it back if necessary.
 -
-  You can use [Visitor](https://refactoring.guru/design-patterns/visitor) along with [Iterator](https://refactoring.guru/design-patterns/iterator) to traverse a complex data structure and execute some operation over its elements, even if they all have different classes.
+  You can use [Visitor](Visitor.md) along with [Iterator](#) to traverse a complex data structure and execute some operation over its elements, even if they all have different classes.
 
 ## Code Examples
-
-[![Iterator in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/iterator/csharp/example) [![Iterator in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/iterator/cpp/example) [![Iterator in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/iterator/go/example) [![Iterator in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/iterator/java/example) [![Iterator in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/iterator/php/example) [![Iterator in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/iterator/python/example) [![Iterator in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/iterator/ruby/example) [![Iterator in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/iterator/rust/example) [![Iterator in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/iterator/swift/example) [![Iterator in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/iterator/typescript/example)
 
 Internal examples for this pattern: [PHP example](Iterator/PHP/Example.md)

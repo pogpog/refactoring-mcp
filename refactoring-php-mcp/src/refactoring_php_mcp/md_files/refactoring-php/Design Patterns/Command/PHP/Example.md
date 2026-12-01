@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Command\Conceptual;
+namespace DesignPatterns\Command\Conceptual;
 
 /**
  * The Command interface declares a method for executing a command.
@@ -202,7 +202,7 @@ In this example, the **Command** pattern is used to queue web scraping calls to 
 ```php
 <?php
 
-namespace RefactoringGuru\Command\RealWorld;
+namespace DesignPatterns\Command\RealWorld;
 
 /**
  * The Command interface declares the main execution method as well as several

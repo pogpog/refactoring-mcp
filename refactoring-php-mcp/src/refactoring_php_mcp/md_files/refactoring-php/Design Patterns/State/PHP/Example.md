@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\State\Conceptual;
+namespace DesignPatterns\State\Conceptual;
 
 /**
  * The Context defines the interface of interest to clients. It also maintains a
@@ -145,13 +145,13 @@ $context->request2();
 #### Output.txt: Execution result
 
 ```text
-Context: Transition to RefactoringGuru\State\Conceptual\ConcreteStateA.
+Context: Transition to DesignPatterns\State\Conceptual\ConcreteStateA.
 ConcreteStateA handles request1.
 ConcreteStateA wants to change the state of the context.
-Context: Transition to RefactoringGuru\State\Conceptual\ConcreteStateB.
+Context: Transition to DesignPatterns\State\Conceptual\ConcreteStateB.
 ConcreteStateB handles request2.
 ConcreteStateB wants to change the state of the context.
-Context: Transition to RefactoringGuru\State\Conceptual\ConcreteStateA.
+Context: Transition to DesignPatterns\State\Conceptual\ConcreteStateA.
 ```
 
 ## Real World Example
@@ -163,7 +163,7 @@ In this example, the **State** pattern is used to represent various states of th
 ```php
 <?php
 
-namespace RefactoringGuru\State\RealWorld;
+namespace DesignPatterns\State\RealWorld;
 
 /**
  * State Design Pattern

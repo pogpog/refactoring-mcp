@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, behavioral]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/chain-of-responsibility
 ---
 
 # Chain of Responsibility
@@ -16,7 +15,7 @@ Chain of Command
 
 **Chain of Responsibility** is a behavioral design pattern that lets you pass requests along a chain of handlers. Upon receiving a request, each handler decides either to process the request or to pass it to the next handler in the chain.
 
-![Chain of Responsibility design pattern](https://refactoring.guru/images/patterns/content/chain-of-responsibility/chain-of-responsibility.png?id=56c10d0dc712546cc283cfb3fb463458)
+![Chain of Responsibility design pattern](#)
 
 ## Problem
 
@@ -24,7 +23,7 @@ Imagine that you’re working on an online ordering system. You want to restrict
 
 After a bit of planning, you realized that these checks must be performed sequentially. The application can attempt to authenticate a user to the system whenever it receives a request that contains the user’s credentials. However, if those credentials aren’t correct and authentication fails, there’s no reason to proceed with any other checks.
 
-![Problem, solved by Chain of Responsibility](https://refactoring.guru/images/patterns/diagrams/chain-of-responsibility/problem1-en.png?id=dde084d408d2b14d632ba82583d16612)
+![Problem, solved by Chain of Responsibility](#)
 *The request must pass a series of checks before the ordering system itself can handle it.*
 
 During the next few months, you implemented several more of those sequential checks.
@@ -36,7 +35,7 @@ During the next few months, you implemented several more of those sequential che
 -
   Someone else suggested that you could speed up the system by returning cached results on repeated requests containing the same data. Hence, you added another check which lets the request pass through to the system only if there’s no suitable cached response.
 
-![With each new check the code became bigger, messier, and uglier](https://refactoring.guru/images/patterns/diagrams/chain-of-responsibility/problem2-en.png?id=88c684d3eab7707bee7b1550a2d8ae04)
+![With each new check the code became bigger, messier, and uglier](#)
 *The bigger the code grew, the messier it became.*
 
 The code of the checks, which had already looked like a mess, became more and more bloated as you added each new feature. Changing one check sometimes affected the others. Worst of all, when you tried to reuse the checks to protect other components of the system, you had to duplicate some of the code since those components required some of the checks, but not all of them.
@@ -53,21 +52,21 @@ Here’s the best part: a handler can decide not to pass the request further dow
 
 In our example with ordering systems, a handler performs the processing and then decides whether to pass the request further down the chain. Assuming the request contains the right data, all the handlers can execute their primary behavior, whether it’s authentication checks or caching.
 
-![Handlers are lined-up one by one, forming a chain](https://refactoring.guru/images/patterns/diagrams/chain-of-responsibility/solution1-en.png?id=dccad3e628bd2b8f1856c99369ca6e5b)
+![Handlers are lined-up one by one, forming a chain](#)
 *Handlers are lined up one by one, forming a chain.*
 
 However, there’s a slightly different approach (and it’s a bit more canonical) in which, upon receiving a request, a handler decides whether it can process it. If it can, it doesn’t pass the request any further. So it’s either only one handler that processes the request or none at all. This approach is very common when dealing with events in stacks of elements within a graphical user interface.
 
 For instance, when a user clicks a button, the event propagates through the chain of GUI elements that starts with the button, goes along its containers (like forms or panels), and ends up with the main application window. The event is processed by the first element in the chain that’s capable of handling it. This example is also noteworthy because it shows that a chain can always be extracted from an object tree.
 
-![A chain can be formed from a branch of an object tree](https://refactoring.guru/images/patterns/diagrams/chain-of-responsibility/solution2-en.png?id=cc5bab096e1b37105e1027c43a92cc8a)
+![A chain can be formed from a branch of an object tree](#)
 *A chain can be formed from a branch of an object tree.*
 
 It’s crucial that all handler classes implement the same interface. Each concrete handler should only care about the following one having the `execute` method. This way you can compose chains at runtime, using various handlers without coupling your code to their concrete classes.
 
 ## Real-World Analogy
 
-![Talking with tech support can be hard](https://refactoring.guru/images/patterns/content/chain-of-responsibility/chain-of-responsibility-comic-1-en.png?id=bcd771fd1a61c754911bd580cd80463e)
+![Talking with tech support can be hard](#)
 *A call to tech support can go through multiple operators.*
 
 You’ve just bought and installed a new piece of hardware on your computer. Since you’re a geek, the computer has several operating systems installed. You try to boot all of them to see whether the hardware is supported. Windows detects and enables the hardware automatically. However, your beloved Linux refuses to work with the new hardware. With a small flicker of hope, you decide to call the tech-support phone number written on the box.
@@ -80,8 +79,8 @@ Eventually, the operator passes your call to one of the engineers, who had proba
 
 ## Structure
 
-![Structure of the Chain Of Responsibility design pattern](https://refactoring.guru/images/patterns/diagrams/chain-of-responsibility/structure.png?id=848f0fc8dca57a44974d63f8181f5406)
-![Structure of the Chain Of Responsibility design pattern](https://refactoring.guru/images/patterns/diagrams/chain-of-responsibility/structure-indexed.png?id=e13a5bf44f9ca47299223116af77cbef)
+![Structure of the Chain Of Responsibility design pattern](#)
+![Structure of the Chain Of Responsibility design pattern](#)
 
 1.
    The **Handler** declares the interface, common for all concrete handlers. It usually contains just a single method for handling requests, but sometimes it may also have another method for setting the next handler on the chain.
@@ -98,14 +97,14 @@ Eventually, the operator passes your call to one of the engineers, who had proba
 
 In this example, the **Chain of Responsibility** pattern is responsible for displaying contextual help information for active GUI elements.
 
-![Structure of the Chain of Responsibility example](https://refactoring.guru/images/patterns/diagrams/chain-of-responsibility/example-en.png?id=4b890b18dbff5193b3b538a438b6c5a4)
+![Structure of the Chain of Responsibility example](#)
 *The GUI classes are built with the Composite pattern. Each element is linked to its container element. At any point, you can build a chain of elements that starts with the element itself and goes through all of its container elements.*
 
 The application’s GUI is usually structured as an object tree. For example, the `Dialog` class, which renders the main window of the app, would be the root of the object tree. The dialog contains `Panels`, which might contain other panels or simple low-level elements like `Buttons` and `TextFields`.
 
 A simple component can show brief contextual tooltips, as long as the component has some help text assigned. But more complex components define their own way of showing contextual help, such as showing an excerpt from the manual or opening a page in a browser.
 
-![Structure of the Chain of Responsibility example](https://refactoring.guru/images/patterns/diagrams/chain-of-responsibility/example2-en.png?id=ea5e6ea07b5cab132e51bac80467ca5a)
+![Structure of the Chain of Responsibility example](#)
 *That’s how a help request traverses GUI objects.*
 
 When a user points the mouse cursor at an element and presses the `F1` key, the application detects the component under the pointer and sends it a help request. The request bubbles up through all the element’s containers until it reaches the element that’s capable of displaying the help information.
@@ -246,22 +245,20 @@ If you provide setters for a reference field inside the handler classes, you’l
 ## Relations with Other Patterns
 
 -
-  [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility), [Command](https://refactoring.guru/design-patterns/command), [Mediator](https://refactoring.guru/design-patterns/mediator) and [Observer](https://refactoring.guru/design-patterns/observer) address various ways of connecting senders and receivers of requests:
+  [Chain of Responsibility](#), [Command](Command.md), [Mediator](Mediator.md) and [Observer](Observer.md) address various ways of connecting senders and receivers of requests:
   - *Chain of Responsibility* passes a request sequentially along a dynamic chain of potential receivers until one of them handles it.
   - *Command* establishes unidirectional connections between senders and receivers.
   - *Mediator* eliminates direct connections between senders and receivers, forcing them to communicate indirectly via a mediator object.
   - *Observer* lets receivers dynamically subscribe to and unsubscribe from receiving requests.
 -
-  [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility) is often used in conjunction with [Composite](https://refactoring.guru/design-patterns/composite). In this case, when a leaf component gets a request, it may pass it through the chain of all of the parent components down to the root of the object tree.
+  [Chain of Responsibility](#) is often used in conjunction with [Composite](Composite.md). In this case, when a leaf component gets a request, it may pass it through the chain of all of the parent components down to the root of the object tree.
 -
-  Handlers in [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility) can be implemented as [Commands](https://refactoring.guru/design-patterns/command). In this case, you can execute a lot of different operations over the same context object, represented by a request.
+  Handlers in [Chain of Responsibility](#) can be implemented as [Commands](Command.md). In this case, you can execute a lot of different operations over the same context object, represented by a request.
   However, there’s another approach, where the request itself is a *Command* object. In this case, you can execute the same operation in a series of different contexts linked into a chain.
 -
-  [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility) and [Decorator](https://refactoring.guru/design-patterns/decorator) have very similar class structures. Both patterns rely on recursive composition to pass the execution through a series of objects. However, there are several crucial differences.
+  [Chain of Responsibility](#) and [Decorator](Decorator.md) have very similar class structures. Both patterns rely on recursive composition to pass the execution through a series of objects. However, there are several crucial differences.
   The *CoR* handlers can execute arbitrary operations independently of each other. They can also stop passing the request further at any point. On the other hand, various *Decorators* can extend the object’s behavior while keeping it consistent with the base interface. In addition, decorators aren’t allowed to break the flow of the request.
 
 ## Code Examples
-
-[![Chain of Responsibility in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/chain-of-responsibility/csharp/example) [![Chain of Responsibility in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/chain-of-responsibility/cpp/example) [![Chain of Responsibility in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/chain-of-responsibility/go/example) [![Chain of Responsibility in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/chain-of-responsibility/java/example) [![Chain of Responsibility in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/chain-of-responsibility/php/example) [![Chain of Responsibility in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/chain-of-responsibility/python/example) [![Chain of Responsibility in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/chain-of-responsibility/ruby/example) [![Chain of Responsibility in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/chain-of-responsibility/rust/example) [![Chain of Responsibility in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/chain-of-responsibility/swift/example) [![Chain of Responsibility in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/chain-of-responsibility/typescript/example)
 
 Internal examples for this pattern: [PHP example](Chain%20of%20Responsibility/PHP/Example.md)

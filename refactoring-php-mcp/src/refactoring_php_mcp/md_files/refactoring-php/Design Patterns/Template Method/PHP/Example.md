@@ -32,7 +32,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\TemplateMethod\Conceptual;
+namespace DesignPatterns\TemplateMethod\Conceptual;
 
 /**
  * The Abstract Class defines a template method that contains a skeleton of some
@@ -183,7 +183,7 @@ In this example, the **Template Method** pattern defines a skeleton of the algor
 ```php
 <?php
 
-namespace RefactoringGuru\TemplateMethod\RealWorld;
+namespace DesignPatterns\TemplateMethod\RealWorld;
 
 /**
  * The Abstract Class defines the template method and declares all its steps.

@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\ChainOfResponsibility\Conceptual;
+namespace DesignPatterns\ChainOfResponsibility\Conceptual;
 
 /**
  * The Handler interface declares a method for building the chain of handlers.
@@ -189,7 +189,7 @@ You might have noticed that this approach is kind of inverse to the original int
 ```php
 <?php
 
-namespace RefactoringGuru\ChainOfResponsibility\RealWorld;
+namespace DesignPatterns\ChainOfResponsibility\RealWorld;
 
 /**
  * The classic CoR pattern declares a single role for objects that make up a

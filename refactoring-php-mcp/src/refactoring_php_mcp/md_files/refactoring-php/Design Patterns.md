@@ -4,10 +4,7 @@ tags: [design-patterns]
 
 # Design Patterns
 
-Scraped from [refactoring.guru/design-patterns/php](https://refactoring.guru/design-patterns/php)
-on 2026-11-27 for agentic use. Content (c) refactoring.guru — source URLs are in
-each file's front matter; refer agents to the live pages for the latest versions
-and the original illustrations.
+**Design patterns** are typical solutions to common problems in software design. Each pattern is like a blueprint that you can customize to solve a particular design problem in your code.
 
 This knowledge base covers the 22 classic design patterns with PHP examples.
 

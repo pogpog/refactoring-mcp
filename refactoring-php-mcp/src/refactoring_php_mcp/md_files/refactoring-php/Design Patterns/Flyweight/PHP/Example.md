@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Flyweight\Conceptual;
+namespace DesignPatterns\Flyweight\Conceptual;
 
 /**
  * The Flyweight stores a common portion of the state (also called intrinsic
@@ -212,7 +212,7 @@ The first part is stored directly inside the `Cat` class, which acts as a contex
 ```php
 <?php
 
-namespace RefactoringGuru\Flyweight\RealWorld;
+namespace DesignPatterns\Flyweight\RealWorld;
 
 /**
  * Flyweight objects represent the data shared by multiple Cat objects. This is

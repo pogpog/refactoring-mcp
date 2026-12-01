@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Bridge\Conceptual;
+namespace DesignPatterns\Bridge\Conceptual;
 
 /**
  * The Abstraction defines the interface for the "control" part of the two class
@@ -153,7 +153,7 @@ In this example, the `Page` hierarchy acts as the **Abstraction**, and the `Rend
 ```php
 <?php
 
-namespace RefactoringGuru\Bridge\RealWorld;
+namespace DesignPatterns\Bridge\RealWorld;
 
 /**
  * The Abstraction.

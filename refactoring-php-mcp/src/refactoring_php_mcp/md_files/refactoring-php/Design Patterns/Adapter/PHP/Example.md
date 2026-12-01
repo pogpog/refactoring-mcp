@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Adapter\Conceptual;
+namespace DesignPatterns\Adapter\Conceptual;
 
 /**
  * The Target defines the domain-specific interface used by the client code.
@@ -124,7 +124,7 @@ The **Adapter** pattern allows you to use 3rd-party or legacy classes even if th
 ```php
 <?php
 
-namespace RefactoringGuru\Adapter\RealWorld;
+namespace DesignPatterns\Adapter\RealWorld;
 
 /**
  * The Target interface represents the interface that your application's classes

@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, behavioral]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/observer
 ---
 
 # Observer
@@ -16,7 +15,7 @@ Listener
 
 **Observer** is a behavioral design pattern that lets you define a subscription mechanism to notify multiple objects about any events that happen to the object they’re observing.
 
-![Observer Design Pattern](https://refactoring.guru/images/patterns/content/observer/observer.png?id=6088e31e1b0d4a417506a66614dcf065)
+![Observer Design Pattern](#)
 
 ## Problem
 
@@ -24,7 +23,7 @@ Imagine that you have two types of objects: a `Customer` and a `Store`. The cust
 
 The customer could visit the store every day and check product availability. But while the product is still en route, most of these trips would be pointless.
 
-![Visiting store vs. sending spam](https://refactoring.guru/images/patterns/content/observer/observer-comic-1-en.png?id=1ec8571b22ea8fd2ed537f06cc763152)
+![Visiting store vs. sending spam](#)
 *Visiting the store vs. sending spam*
 
 On the other hand, the store could send tons of emails (which might be considered spam) to all customers each time a new product becomes available. This would save some customers from endless trips to the store. At the same time, it’d upset other customers who aren’t interested in new products.
@@ -37,7 +36,7 @@ The object that has some interesting state is often called *subject*, but since 
 
 The Observer pattern suggests that you add a subscription mechanism to the publisher class so individual objects can subscribe to or unsubscribe from a stream of events coming from that publisher. Fear not! Everything isn’t as complicated as it sounds. In reality, this mechanism consists of 1) an array field for storing a list of references to subscriber objects and 2) several public methods which allow adding subscribers to and removing them from that list.
 
-![Subscription mechanism](https://refactoring.guru/images/patterns/diagrams/observer/solution1-en.png?id=60fb9a2822649dec1c68b78733479c57)
+![Subscription mechanism](#)
 *A subscription mechanism lets individual objects subscribe to event notifications.*
 
 Now, whenever an important event happens to the publisher, it goes over its subscribers and calls the specific notification method on their objects.
@@ -46,14 +45,14 @@ Real apps might have dozens of different subscriber classes that are interested 
 
 That’s why it’s crucial that all subscribers implement the same interface and that the publisher communicates with them only via that interface. This interface should declare the notification method along with a set of parameters that the publisher can use to pass some contextual data along with the notification.
 
-![Notification methods](https://refactoring.guru/images/patterns/diagrams/observer/solution2-en.png?id=fcea7791ac77b6ecb6fea2c2b4128d4a)
+![Notification methods](#)
 *Publisher notifies subscribers by calling the specific notification method on their objects.*
 
 If your app has several different types of publishers and you want to make your subscribers compatible with all of them, you can go even further and make all publishers follow the same interface. This interface would only need to describe a few subscription methods. The interface would allow subscribers to observe publishers’ states without coupling to their concrete classes.
 
 ## Real-World Analogy
 
-![Magazine and newspaper subscriptions](https://refactoring.guru/images/patterns/content/observer/observer-comic-2-en.png?id=a9be31ab5f90e47b0f250fe9821c34c5)
+![Magazine and newspaper subscriptions](#)
 *Magazine and newspaper subscriptions.*
 
 If you subscribe to a newspaper or magazine, you no longer need to go to the store to check if the next issue is available. Instead, the publisher sends new issues directly to your mailbox right after publication or even in advance.
@@ -62,8 +61,8 @@ The publisher maintains a list of subscribers and knows which magazines they’r
 
 ## Structure
 
-![Structure of the Observer design pattern](https://refactoring.guru/images/patterns/diagrams/observer/structure.png?id=365b7e2b8fbecc8948f34b9f8f16f33c)
-![Structure of the Observer design pattern](https://refactoring.guru/images/patterns/diagrams/observer/structure-indexed.png?id=2ca2c123503ede860740af2a22bc4b4d)
+![Structure of the Observer design pattern](#)
+![Structure of the Observer design pattern](#)
 
 1.
    The **Publisher** issues events of interest to other objects. These events occur when the publisher changes its state or executes some behaviors. Publishers contain a subscription infrastructure that lets new subscribers join and current subscribers leave the list.
@@ -82,7 +81,7 @@ The publisher maintains a list of subscribers and knows which magazines they’r
 
 In this example, the **Observer** pattern lets the text editor object notify other service objects about changes in its state.
 
-![Structure of the Observer pattern example](https://refactoring.guru/images/patterns/diagrams/observer/example.png?id=6d0603ab5a00e4463b81d9639cd746a2)
+![Structure of the Observer pattern example](#)
 *Notifying objects about events that happen to other objects.*
 
 The list of subscribers is compiled dynamically: objects can start or stop listening to notifications at runtime, depending on the desired behavior of your app.
@@ -222,20 +221,18 @@ The subscription list is dynamic, so subscribers can join or leave the list when
 ## Relations with Other Patterns
 
 -
-  [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility), [Command](https://refactoring.guru/design-patterns/command), [Mediator](https://refactoring.guru/design-patterns/mediator) and [Observer](https://refactoring.guru/design-patterns/observer) address various ways of connecting senders and receivers of requests:
+  [Chain of Responsibility](Chain%20of%20Responsibility.md), [Command](Command.md), [Mediator](Mediator.md) and [Observer](#) address various ways of connecting senders and receivers of requests:
   - *Chain of Responsibility* passes a request sequentially along a dynamic chain of potential receivers until one of them handles it.
   - *Command* establishes unidirectional connections between senders and receivers.
   - *Mediator* eliminates direct connections between senders and receivers, forcing them to communicate indirectly via a mediator object.
   - *Observer* lets receivers dynamically subscribe to and unsubscribe from receiving requests.
 -
-  The difference between [Mediator](https://refactoring.guru/design-patterns/mediator) and [Observer](https://refactoring.guru/design-patterns/observer) is often elusive. In most cases, you can implement either of these patterns; but sometimes you can apply both simultaneously. Let’s see how we can do that.
+  The difference between [Mediator](Mediator.md) and [Observer](#) is often elusive. In most cases, you can implement either of these patterns; but sometimes you can apply both simultaneously. Let’s see how we can do that.
   The primary goal of *Mediator* is to eliminate mutual dependencies among a set of system components. Instead, these components become dependent on a single mediator object. The goal of *Observer* is to establish dynamic one-way connections between objects, where some objects act as subordinates of others.
   There’s a popular implementation of the *Mediator* pattern that relies on *Observer*. The mediator object plays the role of publisher, and the components act as subscribers which subscribe to and unsubscribe from the mediator’s events. When *Mediator* is implemented this way, it may look very similar to *Observer*.
   When you’re confused, remember that you can implement the Mediator pattern in other ways. For example, you can permanently link all the components to the same mediator object. This implementation won’t resemble *Observer* but will still be an instance of the Mediator pattern.
   Now imagine a program where all components have become publishers, allowing dynamic connections between each other. There won’t be a centralized mediator object, only a distributed set of observers.
 
 ## Code Examples
-
-[![Observer in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/observer/csharp/example) [![Observer in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/observer/cpp/example) [![Observer in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/observer/go/example) [![Observer in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/observer/java/example) [![Observer in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/observer/php/example) [![Observer in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/observer/python/example) [![Observer in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/observer/ruby/example) [![Observer in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/observer/rust/example) [![Observer in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/observer/swift/example) [![Observer in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/observer/typescript/example)
 
 Internal examples for this pattern: [PHP example](Observer/PHP/Example.md)

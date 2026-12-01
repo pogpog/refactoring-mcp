@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Prototype\Conceptual;
+namespace DesignPatterns\Prototype\Conceptual;
 
 /**
  * The example class that has cloning ability. We'll see how the values of field
@@ -139,7 +139,7 @@ This example shows you how to clone a complex Page object using the Prototype pa
 ```php
 <?php
 
-namespace RefactoringGuru\Prototype\RealWorld;
+namespace DesignPatterns\Prototype\RealWorld;
 
 /**
  * Prototype.
@@ -245,27 +245,27 @@ clientCode();
 ```text
 Dump of the clone. Note that the author is now referencing two objects.
 
-RefactoringGuru\Prototype\RealWorld\Page Object
+DesignPatterns\Prototype\RealWorld\Page Object
 (
-    [title:RefactoringGuru\Prototype\RealWorld\Page:private] => Copy of Tip of the day
-    [body:RefactoringGuru\Prototype\RealWorld\Page:private] => Keep calm and carry on.
-    [author:RefactoringGuru\Prototype\RealWorld\Page:private] => RefactoringGuru\Prototype\RealWorld\Author Object
+    [title:DesignPatterns\Prototype\RealWorld\Page:private] => Copy of Tip of the day
+    [body:DesignPatterns\Prototype\RealWorld\Page:private] => Keep calm and carry on.
+    [author:DesignPatterns\Prototype\RealWorld\Page:private] => DesignPatterns\Prototype\RealWorld\Author Object
         (
-            [name:RefactoringGuru\Prototype\RealWorld\Author:private] => John Smith
-            [pages:RefactoringGuru\Prototype\RealWorld\Author:private] => Array
+            [name:DesignPatterns\Prototype\RealWorld\Author:private] => John Smith
+            [pages:DesignPatterns\Prototype\RealWorld\Author:private] => Array
                 (
-                    [0] => RefactoringGuru\Prototype\RealWorld\Page Object
+                    [0] => DesignPatterns\Prototype\RealWorld\Page Object
                         (
-                            [title:RefactoringGuru\Prototype\RealWorld\Page:private] => Tip of the day
-                            [body:RefactoringGuru\Prototype\RealWorld\Page:private] => Keep calm and carry on.
-                            [author:RefactoringGuru\Prototype\RealWorld\Page:private] => RefactoringGuru\Prototype\RealWorld\Author Object
+                            [title:DesignPatterns\Prototype\RealWorld\Page:private] => Tip of the day
+                            [body:DesignPatterns\Prototype\RealWorld\Page:private] => Keep calm and carry on.
+                            [author:DesignPatterns\Prototype\RealWorld\Page:private] => DesignPatterns\Prototype\RealWorld\Author Object
  *RECURSION*
-                            [comments:RefactoringGuru\Prototype\RealWorld\Page:private] => Array
+                            [comments:DesignPatterns\Prototype\RealWorld\Page:private] => Array
                                 (
                                     [0] => Nice tip, thanks!
                                 )
 
-                            [date:RefactoringGuru\Prototype\RealWorld\Page:private] => DateTime Object
+                            [date:DesignPatterns\Prototype\RealWorld\Page:private] => DateTime Object
                                 (
                                     [date] => 2018-06-04 14:50:39.306237
                                     [timezone_type] => 3
@@ -274,17 +274,17 @@ RefactoringGuru\Prototype\RealWorld\Page Object
 
                         )
 
-                    [1] => RefactoringGuru\Prototype\RealWorld\Page Object
+                    [1] => DesignPatterns\Prototype\RealWorld\Page Object
  *RECURSION*
                 )
 
         )
 
-    [comments:RefactoringGuru\Prototype\RealWorld\Page:private] => Array
+    [comments:DesignPatterns\Prototype\RealWorld\Page:private] => Array
         (
         )
 
-    [date:RefactoringGuru\Prototype\RealWorld\Page:private] => DateTime Object
+    [date:DesignPatterns\Prototype\RealWorld\Page:private] => DateTime Object
         (
             [date] => 2018-06-04 14:50:39.306272
             [timezone_type] => 3

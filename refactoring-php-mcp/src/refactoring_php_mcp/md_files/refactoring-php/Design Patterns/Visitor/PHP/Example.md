@@ -7,7 +7,7 @@ date_created: 2026-11-27
 
 **Visitor** is a behavioral design pattern that allows adding new behaviors to existing class hierarchy without altering any existing code.
 
-> Read why Visitors can’t be simply replaced with method overloading in our article [Visitor and Double Dispatch](https://refactoring.guru/design-patterns/visitor-double-dispatch).
+> Read why Visitors can’t be simply replaced with method overloading in our article Visitor and Double Dispatch.
 
 **Complexity:** ★★★
 
@@ -32,7 +32,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Visitor\Conceptual;
+namespace DesignPatterns\Visitor\Conceptual;
 
 /**
  * The Component interface declares an `accept` method that should take the base
@@ -185,7 +185,7 @@ Once the Visitor infrastructure is added to the app, you can easily add other si
 ```php
 <?php
 
-namespace RefactoringGuru\Visitor\RealWorld;
+namespace DesignPatterns\Visitor\RealWorld;
 
 /**
  * The Component interface declares a method of accepting visitor objects.

@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Decorator\Conceptual;
+namespace DesignPatterns\Decorator\Conceptual;
 
 /**
  * The base Component interface defines operations that can be altered by
@@ -168,7 +168,7 @@ For example, while you’d want to strip out all HTML from the comments, you mig
 ```php
 <?php
 
-namespace RefactoringGuru\Decorator\RealWorld;
+namespace DesignPatterns\Decorator\RealWorld;
 
 /**
  * The Component interface declares a filtering method that must be implemented

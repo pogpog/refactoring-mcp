@@ -32,7 +32,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Memento\Conceptual;
+namespace DesignPatterns\Memento\Conceptual;
 
 /**
  * The Originator holds some important state that may change over time. It also
@@ -265,7 +265,7 @@ In this example, the **Memento** pattern is used to implement configuration mana
 ```php
 <?php
 
-namespace RefactoringGuru\Memento\RealWorld;
+namespace DesignPatterns\Memento\RealWorld;
 
 /**
  * The Originator holds some important state that may change over time. It also

@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Composite\Conceptual;
+namespace DesignPatterns\Composite\Conceptual;
 
 /**
  * The base Component class declares common operations for both simple and
@@ -246,7 +246,7 @@ With the Composite pattern, you don’t need to check whether it’s the simple 
 ```php
 <?php
 
-namespace RefactoringGuru\Composite\RealWorld;
+namespace DesignPatterns\Composite\RealWorld;
 
 /**
  * The base Component class declares an interface for all concrete components,

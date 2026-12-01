@@ -36,7 +36,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Singleton\Conceptual;
+namespace DesignPatterns\Singleton\Conceptual;
 
 /**
  * The Singleton class defines the `GetInstance` method that serves as an
@@ -137,7 +137,7 @@ The **Singleton** pattern is notorious for limiting code reuse and complicating 
 ```php
 <?php
 
-namespace RefactoringGuru\Singleton\RealWorld;
+namespace DesignPatterns\Singleton\RealWorld;
 
 /**
  * If you need to support several types of Singletons in your app, you can

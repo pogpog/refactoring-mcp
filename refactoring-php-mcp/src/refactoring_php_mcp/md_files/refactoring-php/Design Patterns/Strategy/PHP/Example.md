@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Strategy\Conceptual;
+namespace DesignPatterns\Strategy\Conceptual;
 
 /**
  * The Context defines the interface of interest to clients.
@@ -156,7 +156,7 @@ Each payment method can display a payment form to collect proper payment details
 ```php
 <?php
 
-namespace RefactoringGuru\Strategy\RealWorld;
+namespace DesignPatterns\Strategy\RealWorld;
 
 /**
  * This is the router and controller of our application. Upon receiving a

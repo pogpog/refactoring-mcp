@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Observer\Conceptual;
+namespace DesignPatterns\Observer\Conceptual;
 
 /**
  * PHP has a couple of built-in interfaces related to the Observer pattern.
@@ -210,7 +210,7 @@ The repository emits various types of events and allows observers to listen to a
 ```php
 <?php
 
-namespace RefactoringGuru\Observer\RealWorld;
+namespace DesignPatterns\Observer\RealWorld;
 
 /**
  * The UserRepository represents a Subject. Various objects are interested in

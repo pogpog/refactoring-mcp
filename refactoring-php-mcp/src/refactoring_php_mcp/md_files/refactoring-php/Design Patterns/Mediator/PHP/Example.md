@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Mediator\Conceptual;
+namespace DesignPatterns\Mediator\Conceptual;
 
 /**
  * The Mediator interface declares a method used by components to notify the
@@ -171,7 +171,7 @@ In this example, the **Mediator** pattern expands the idea of the Observer patte
 ```php
 <?php
 
-namespace RefactoringGuru\Mediator\RealWorld;
+namespace DesignPatterns\Mediator\RealWorld;
 
 /**
  * The Event Dispatcher class acts as a Mediator and contains the subscription
@@ -269,7 +269,7 @@ interface Observer
  * methods. Like any other component, this class relies on the EventDispatcher
  * to broadcast its events and listen for the other ones.
  *
- * @see \RefactoringGuru\Observer\RealWorld\UserRepository
+ * @see \DesignPatterns\Observer\RealWorld\UserRepository
  */
 class UserRepository implements Observer
 {

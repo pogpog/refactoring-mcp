@@ -15,7 +15,7 @@ Thanks to the Iterator, clients can go over elements of different collections in
 
 **Usage examples:** The pattern is very common in PHP code. Many frameworks and libraries use it to provide a standard way for traversing their collections.
 
-PHP has a built-in [Iterator](https://refactoring.guru/design-patterns/iterator) interface that can be used for building custom iterators compatible with the rest of the PHP code.
+PHP has a built-in [Iterator](#) interface that can be used for building custom iterators compatible with the rest of the PHP code.
 
 **Identification:** Iterator is easy to recognize by the navigation methods (such as `next`, `previous` and others). Client code that uses iterators might not have direct access to the collection being traversed.
 
@@ -36,7 +36,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Iterator\Conceptual;
+namespace DesignPatterns\Iterator\Conceptual;
 
 /**
  * Concrete Iterators implement various traversal algorithms. These classes
@@ -170,7 +170,7 @@ This example of the Iterator pattern provides easy access to CSV files.
 ```php
 <?php
 
-namespace RefactoringGuru\Iterator\RealWorld;
+namespace DesignPatterns\Iterator\RealWorld;
 
 /**
  * CSV File Iterator.

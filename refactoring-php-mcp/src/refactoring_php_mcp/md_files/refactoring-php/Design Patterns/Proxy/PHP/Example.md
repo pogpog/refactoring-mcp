@@ -34,7 +34,7 @@ After learning about the pattern’s structure it’ll be easier for you to gras
 ```php
 <?php
 
-namespace RefactoringGuru\Proxy\Conceptual;
+namespace DesignPatterns\Proxy\Conceptual;
 
 /**
  * The Subject interface declares common operations for both RealSubject and the
@@ -155,7 +155,7 @@ There are countless ways **proxies** can be used: caching, logging, access contr
 ```php
 <?php
 
-namespace RefactoringGuru\Proxy\RealWorld;
+namespace DesignPatterns\Proxy\RealWorld;
 
 /**
  * The Subject interface describes the interface of a real object.

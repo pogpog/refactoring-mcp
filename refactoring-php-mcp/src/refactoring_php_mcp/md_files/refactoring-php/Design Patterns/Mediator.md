@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, behavioral]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/mediator
 ---
 
 # Mediator
@@ -16,18 +15,18 @@ Controller
 
 **Mediator** is a behavioral design pattern that lets you reduce chaotic dependencies between objects. The pattern restricts direct communications between the objects and forces them to collaborate only via a mediator object.
 
-![Mediator design pattern](https://refactoring.guru/images/patterns/content/mediator/mediator.png?id=0264bd857a231b6ea2d0c537c092e698)
+![Mediator design pattern](#)
 
 ## Problem
 
 Say you have a dialog for creating and editing customer profiles. It consists of various form controls such as text fields, checkboxes, buttons, etc.
 
-![Chaotic relations between elements of the user interface](https://refactoring.guru/images/patterns/diagrams/mediator/problem1-en.png?id=86f99055b3e60bb8834dcc7222922bdf)
+![Chaotic relations between elements of the user interface](#)
 *Relations between elements of the user interface can become chaotic as the application evolves.*
 
 Some of the form elements may interact with others. For instance, selecting the “I have a dog” checkbox may reveal a hidden text field for entering the dog’s name. Another example is the submit button that has to validate values of all fields before saving the data.
 
-![Elements of the UI are interdependent](https://refactoring.guru/images/patterns/diagrams/mediator/problem2.png?id=072c51eee4dd90c0972866440c87c1c3)
+![Elements of the UI are interdependent](#)
 *Elements can have lots of relations with other elements. Hence, changes to some elements may affect the others.*
 
 By having this logic implemented directly inside the code of the form elements you make these elements’ classes much harder to reuse in other forms of the app. For example, you won’t be able to use that checkbox class inside another form, because it’s coupled to the dog’s text field. You can use either all the classes involved in rendering the profile form, or none at all.
@@ -38,7 +37,7 @@ The Mediator pattern suggests that you should cease all direct communication bet
 
 In our example with the profile editing form, the dialog class itself may act as the mediator. Most likely, the dialog class is already aware of all of its sub-elements, so you won’t even need to introduce new dependencies into this class.
 
-![UI elements should communicate via the mediator.](https://refactoring.guru/images/patterns/diagrams/mediator/solution1-en.png?id=dd991a5b7830de8d43f82b084e021713)
+![UI elements should communicate via the mediator.](#)
 *UI elements should communicate indirectly, via the mediator object.*
 
 The most significant change happens to the actual form elements. Let’s consider the submit button. Previously, each time a user clicked the button, it had to validate the values of all individual form elements. Now its single job is to notify the dialog about the click. Upon receiving this notification, the dialog itself performs the validations or passes the task to the individual elements. Thus, instead of being tied to a dozen form elements, the button is only dependent on the dialog class.
@@ -49,7 +48,7 @@ This way, the Mediator pattern lets you encapsulate a complex web of relations b
 
 ## Real-World Analogy
 
-![Air traffic control tower](https://refactoring.guru/images/patterns/diagrams/mediator/live-example.png?id=aa1de3cb7b63aa623e63578a1e43399a)
+![Air traffic control tower](#)
 *Aircraft pilots don’t talk to each other directly when deciding who gets to land their plane next. All communication goes through the control tower.*
 
 Pilots of aircraft that approach or depart the airport control area don’t communicate directly with each other. Instead, they speak to an air traffic controller, who sits in a tall tower somewhere near the airstrip. Without the air traffic controller, pilots would need to be aware of every plane in the vicinity of the airport, discussing landing priorities with a committee of dozens of other pilots. That would probably skyrocket the airplane crash statistics.
@@ -58,8 +57,8 @@ The tower doesn’t need to control the whole flight. It exists only to enforce 
 
 ## Structure
 
-![Structure of the Mediator design pattern](https://refactoring.guru/images/patterns/diagrams/mediator/structure.png?id=1f2accc7820ecfe9665b6d30cbc0bc61)
-![Structure of the Mediator design pattern](https://refactoring.guru/images/patterns/diagrams/mediator/structure-indexed.png?id=a82d4cf1b92a4f72af32f231ffd21131)
+![Structure of the Mediator design pattern](#)
+![Structure of the Mediator design pattern](#)
 
 1.
    **Components** are various classes that contain some business logic. Each component has a reference to a mediator, declared with the type of the mediator interface. The component isn’t aware of the actual class of the mediator, so you can reuse the component in other programs by linking it to a different mediator.
@@ -75,7 +74,7 @@ The tower doesn’t need to control the whole flight. It exists only to enforce 
 
 In this example, the **Mediator** pattern helps you eliminate mutual dependencies between various UI classes: buttons, checkboxes and text labels.
 
-![Structure of the Mediator pattern example](https://refactoring.guru/images/patterns/diagrams/mediator/example.png?id=3151c153533e816e226be0ef977211e8)
+![Structure of the Mediator pattern example](#)
 *Structure of the UI dialog classes.*
 
 An element, triggered by a user, doesn’t communicate with other elements directly, even if it looks like it’s supposed to. Instead, the element only needs to let its mediator know about the event, passing any contextual info along with that notification.
@@ -189,7 +188,7 @@ Since all relations between components are contained within the mediator, it’s
 3.
    Implement the concrete mediator class. Consider storing references to all components inside the mediator. This way, you could call any component from the mediator’s methods.
 4.
-   You can go even further and make the mediator responsible for the creation and destruction of component objects. After this, the mediator may resemble a [factory](https://refactoring.guru/design-patterns/abstract-factory) or a [facade](https://refactoring.guru/design-patterns/facade).
+   You can go even further and make the mediator responsible for the creation and destruction of component objects. After this, the mediator may resemble a [factory](Abstract%20Factory.md) or a [facade](Facade.md).
 5.
    Components should store a reference to the mediator object. The connection is usually established in the component’s constructor, where a mediator object is passed as an argument.
 6.
@@ -202,29 +201,27 @@ Since all relations between components are contained within the mediator, it’s
 - You can reduce coupling between various components of a program.
 - You can reuse individual components more easily.
 
-- Over time a mediator can evolve into a [God Object](https://refactoring.guru/antipatterns/god-object).
+- Over time a mediator can evolve into a God Object.
 
 ## Relations with Other Patterns
 
 -
-  [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility), [Command](https://refactoring.guru/design-patterns/command), [Mediator](https://refactoring.guru/design-patterns/mediator) and [Observer](https://refactoring.guru/design-patterns/observer) address various ways of connecting senders and receivers of requests:
+  [Chain of Responsibility](Chain%20of%20Responsibility.md), [Command](Command.md), [Mediator](#) and [Observer](Observer.md) address various ways of connecting senders and receivers of requests:
   - *Chain of Responsibility* passes a request sequentially along a dynamic chain of potential receivers until one of them handles it.
   - *Command* establishes unidirectional connections between senders and receivers.
   - *Mediator* eliminates direct connections between senders and receivers, forcing them to communicate indirectly via a mediator object.
   - *Observer* lets receivers dynamically subscribe to and unsubscribe from receiving requests.
 -
-  [Facade](https://refactoring.guru/design-patterns/facade) and [Mediator](https://refactoring.guru/design-patterns/mediator) have similar jobs: they try to organize collaboration between lots of tightly coupled classes.
+  [Facade](Facade.md) and [Mediator](#) have similar jobs: they try to organize collaboration between lots of tightly coupled classes.
   - *Facade* defines a simplified interface to a subsystem of objects, but it doesn’t introduce any new functionality. The subsystem itself is unaware of the facade. Objects within the subsystem can communicate directly.
   - *Mediator* centralizes communication between components of the system. The components only know about the mediator object and don’t communicate directly.
 -
-  The difference between [Mediator](https://refactoring.guru/design-patterns/mediator) and [Observer](https://refactoring.guru/design-patterns/observer) is often elusive. In most cases, you can implement either of these patterns; but sometimes you can apply both simultaneously. Let’s see how we can do that.
+  The difference between [Mediator](#) and [Observer](Observer.md) is often elusive. In most cases, you can implement either of these patterns; but sometimes you can apply both simultaneously. Let’s see how we can do that.
   The primary goal of *Mediator* is to eliminate mutual dependencies among a set of system components. Instead, these components become dependent on a single mediator object. The goal of *Observer* is to establish dynamic one-way connections between objects, where some objects act as subordinates of others.
   There’s a popular implementation of the *Mediator* pattern that relies on *Observer*. The mediator object plays the role of publisher, and the components act as subscribers which subscribe to and unsubscribe from the mediator’s events. When *Mediator* is implemented this way, it may look very similar to *Observer*.
   When you’re confused, remember that you can implement the Mediator pattern in other ways. For example, you can permanently link all the components to the same mediator object. This implementation won’t resemble *Observer* but will still be an instance of the Mediator pattern.
   Now imagine a program where all components have become publishers, allowing dynamic connections between each other. There won’t be a centralized mediator object, only a distributed set of observers.
 
 ## Code Examples
-
-[![Mediator in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/mediator/csharp/example) [![Mediator in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/mediator/cpp/example) [![Mediator in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/mediator/go/example) [![Mediator in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/mediator/java/example) [![Mediator in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/mediator/php/example) [![Mediator in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/mediator/python/example) [![Mediator in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/mediator/ruby/example) [![Mediator in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/mediator/rust/example) [![Mediator in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/mediator/swift/example) [![Mediator in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/mediator/typescript/example)
 
 Internal examples for this pattern: [PHP example](Mediator/PHP/Example.md)

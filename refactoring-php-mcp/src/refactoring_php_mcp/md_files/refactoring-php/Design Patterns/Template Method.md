@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, behavioral]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/template-method
 ---
 
 # Template Method
@@ -10,7 +9,7 @@ source: https://refactoring.guru/design-patterns/template-method
 
 **Template Method** is a behavioral design pattern that defines the skeleton of an algorithm in the superclass but lets subclasses override specific steps of the algorithm without changing its structure.
 
-![Template method design pattern](https://refactoring.guru/images/patterns/content/template-method/template-method.png?id=eee9461742f832814f19612ccf472819)
+![Template method design pattern](#)
 
 ## Problem
 
@@ -18,7 +17,7 @@ Imagine that you’re creating a data mining application that analyzes corporate
 
 The first version of the app could work only with DOC files. In the following version, it was able to support CSV files. A month later, you “taught” it to extract data from PDF files.
 
-![Data mining classes contained a lot of duplicate code](https://refactoring.guru/images/patterns/diagrams/template-method/problem.png?id=60fa4f735c467ac1c9438231a1782807)
+![Data mining classes contained a lot of duplicate code](#)
 *Data mining classes contained a lot of duplicate code.*
 
 At some point, you noticed that all three classes have a lot of similar code. While the code for dealing with various data formats was entirely different in all classes, the code for data processing and analysis is almost identical. Wouldn’t it be great to get rid of the code duplication, leaving the algorithm structure intact?
@@ -31,7 +30,7 @@ The Template Method pattern suggests that you break down an algorithm into a ser
 
 Let’s see how this will play out in our data mining app. We can create a base class for all three parsing algorithms. This class defines a template method consisting of a series of calls to various document-processing steps.
 
-![Template method defines the skeleton of the algorithm](https://refactoring.guru/images/patterns/diagrams/template-method/solution-en.png?id=98cb323d5736539b684da62a0fd49730)
+![Template method defines the skeleton of the algorithm](#)
 *Template method breaks the algorithm into steps, allowing subclasses to override these steps but not the actual method.*
 
 At first, we can declare all steps `abstract`, forcing the subclasses to provide their own implementations for these methods. In our case, subclasses already have all necessary implementations, so the only thing we might need to do is adjust signatures of the methods to match the methods of the superclass.
@@ -47,7 +46,7 @@ There’s another type of step, called *hooks*. A hook is an optional step with 
 
 ## Real-World Analogy
 
-![Mass housing construction](https://refactoring.guru/images/patterns/diagrams/template-method/live-example.png?id=2485d52852f87da06c9cc0e2fd257d6a)
+![Mass housing construction](#)
 *A typical architectural plan can be slightly altered to better fit the client’s needs.*
 
 The template method approach can be used in mass housing construction. The architectural plan for building a standard house may contain several extension points that would let a potential owner adjust some details of the resulting house.
@@ -56,8 +55,8 @@ Each building step, such as laying the foundation, framing, building walls, inst
 
 ## Structure
 
-![Structure of the Template Method design pattern](https://refactoring.guru/images/patterns/diagrams/template-method/structure.png?id=924692f994bff6578d8408d90f6fc459)
-![Structure of the Template Method design pattern](https://refactoring.guru/images/patterns/diagrams/template-method/structure-indexed.png?id=4ced6107519bc66710d2f05c0f4097a1)
+![Structure of the Template Method design pattern](#)
+![Structure of the Template Method design pattern](#)
 
 1.
    The **Abstract Class** declares methods that act as steps of an algorithm, as well as the actual template method which calls these methods in a specific order. The steps may either be declared `abstract` or have some default implementation.
@@ -68,7 +67,7 @@ Each building step, such as laying the foundation, framing, building walls, inst
 
 In this example, the **Template Method** pattern provides a “skeleton” for various branches of artificial intelligence in a simple strategy video game.
 
-![Structure of the Template Method pattern example](https://refactoring.guru/images/patterns/diagrams/template-method/example.png?id=c0ce5cc8070925a1cd345fac6afa16b6)
+![Structure of the Template Method pattern example](#)
 *AI classes of a simple video game.*
 
 All races in the game have almost the same types of units and buildings. Therefore you can reuse the same AI structure for various races, while being able to override some of the details. With this approach, you can override the orcs’ AI to make it more aggressive, make humans more defense-oriented, and make monsters unable to build anything. Adding a new race to the game would require creating a new AI subclass and overriding the default methods declared in the base AI class.
@@ -181,12 +180,10 @@ When you turn such an algorithm into a template method, you can also pull up the
 ## Relations with Other Patterns
 
 -
-  [Factory Method](https://refactoring.guru/design-patterns/factory-method) is a specialization of [Template Method](https://refactoring.guru/design-patterns/template-method). At the same time, a *Factory Method* may serve as a step in a large *Template Method*.
+  [Factory Method](Factory%20Method.md) is a specialization of [Template Method](#). At the same time, a *Factory Method* may serve as a step in a large *Template Method*.
 -
-  [Template Method](https://refactoring.guru/design-patterns/template-method) is based on inheritance: it lets you alter parts of an algorithm by extending those parts in subclasses. [Strategy](https://refactoring.guru/design-patterns/strategy) is based on composition: you can alter parts of the object’s behavior by supplying it with different strategies that correspond to that behavior. *Template Method* works at the class level, so it’s static. *Strategy* works on the object level, letting you switch behaviors at runtime.
+  [Template Method](#) is based on inheritance: it lets you alter parts of an algorithm by extending those parts in subclasses. [Strategy](Strategy.md) is based on composition: you can alter parts of the object’s behavior by supplying it with different strategies that correspond to that behavior. *Template Method* works at the class level, so it’s static. *Strategy* works on the object level, letting you switch behaviors at runtime.
 
 ## Code Examples
-
-[![Template Method in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/template-method/csharp/example) [![Template Method in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/template-method/cpp/example) [![Template Method in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/template-method/go/example) [![Template Method in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/template-method/java/example) [![Template Method in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/template-method/php/example) [![Template Method in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/template-method/python/example) [![Template Method in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/template-method/ruby/example) [![Template Method in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/template-method/rust/example) [![Template Method in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/template-method/swift/example) [![Template Method in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/template-method/typescript/example)
 
 Internal examples for this pattern: [PHP example](Template%20Method/PHP/Example.md)
