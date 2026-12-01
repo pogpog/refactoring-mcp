@@ -32,7 +32,7 @@ This example illustrates the structure of the **State** design pattern. It focus
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.State.Conceptual
+namespace DesignPatterns.DesignPatterns.State.Conceptual
 {
     // The Context defines the interface of interest to clients. It also
     // maintains a reference to an instance of a State subclass, which

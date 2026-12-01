@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, creational]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/factory-method
 ---
 
 # Factory Method
@@ -14,7 +13,7 @@ Virtual Constructor
 
 **Factory Method** is a creational design pattern that provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created.
 
-![Factory Method pattern](https://refactoring.guru/images/patterns/content/factory-method/factory-method-en.png?id=cfa26f33dc8473e803fadae0d262100a)
+![Factory Method pattern](#)
 
 ## Problem
 
@@ -22,7 +21,7 @@ Imagine that you’re creating a logistics management application. The first ver
 
 After a while, your app becomes pretty popular. Each day you receive dozens of requests from sea transportation companies to incorporate sea logistics into the app.
 
-![Adding a new transportation class to the program causes an issue](https://refactoring.guru/images/patterns/diagrams/factory-method/problem1-en.png?id=de638561be0bbb1025ada6bfcb815def)
+![Adding a new transportation class to the program causes an issue](#)
 *Adding a new class to the program isn’t that simple if the rest of the code is already coupled to existing classes.*
 
 Great news, right? But how about the code? At present, most of your code is coupled to the `Truck` class. Adding `Ships` into the app would require making changes to the entire codebase. Moreover, if later you decide to add another type of transportation to the app, you will probably need to make all of these changes again.
@@ -33,27 +32,27 @@ As a result, you will end up with pretty nasty code, riddled with conditionals t
 
 The Factory Method pattern suggests that you replace direct object construction calls (using the `new` operator) with calls to a special *factory* method. Don’t worry: the objects are still created via the `new` operator, but it’s being called from within the factory method. Objects returned by a factory method are often referred to as *products.*
 
-![The structure of creator classes](https://refactoring.guru/images/patterns/diagrams/factory-method/solution1.png?id=fc756d2af296b5b4d482e548214d08ef)
+![The structure of creator classes](#)
 *Subclasses can alter the class of objects being returned by the factory method.*
 
 At first glance, this change may look pointless: we just moved the constructor call from one part of the program to another. However, consider this: now you can override the factory method in a subclass and change the class of products being created by the method.
 
 There’s a slight limitation though: subclasses may return different types of products only if these products have a common base class or interface. Also, the factory method in the base class should have its return type declared as this interface.
 
-![The structure of the products hierarchy](https://refactoring.guru/images/patterns/diagrams/factory-method/solution2-en.png?id=db5de848c1d490b835666ef54d131d46)
+![The structure of the products hierarchy](#)
 *All products must follow the same interface.*
 
 For example, both `Truck` and `Ship` classes should implement the `Transport` interface, which declares a method called `deliver`. Each class implements this method differently: trucks deliver cargo by land, ships deliver cargo by sea. The factory method in the `RoadLogistics` class returns truck objects, whereas the factory method in the `SeaLogistics` class returns ships.
 
-![The structure of the code after applying the factory method pattern](https://refactoring.guru/images/patterns/diagrams/factory-method/solution3-en.png?id=b6f53911fc0d56f9ef99501fc4aec059)
+![The structure of the code after applying the factory method pattern](#)
 *As long as all product classes implement a common interface, you can pass their objects to the client code without breaking it.*
 
 The code that uses the factory method (often called the *client* code) doesn’t see a difference between the actual products returned by various subclasses. The client treats all the products as abstract `Transport`. The client knows that all transport objects are supposed to have the `deliver` method, but exactly how it works isn’t important to the client.
 
 ## Structure
 
-![The structure of the Factory Method pattern](https://refactoring.guru/images/patterns/diagrams/factory-method/structure.png?id=4cba0803f42517cfe8548c9bc7dc4c9b)
-![The structure of the Factory Method pattern](https://refactoring.guru/images/patterns/diagrams/factory-method/structure-indexed.png?id=4c603207859ca1f939b17b60a3a2e9e0)
+![The structure of the Factory Method pattern](#)
+![The structure of the Factory Method pattern](#)
 
 1. The **Product** declares the interface, which is common to all objects that can be produced by the creator and its subclasses.
 2. **Concrete Products** are different implementations of the product interface.
@@ -67,7 +66,7 @@ The code that uses the factory method (often called the *client* code) doesn’t
 
 This example illustrates how the **Factory Method** can be used for creating cross-platform UI elements without coupling the client code to concrete UI classes.
 
-![The structure of the Factory Method pattern example](https://refactoring.guru/images/patterns/diagrams/factory-method/example.png?id=67db9a5cb817913444efcb1c067c9835)
+![The structure of the Factory Method pattern example](#)
 *The cross-platform dialog example.*
 
 The base `Dialog` class uses different UI elements to render its window. Under various operating systems, these elements may look a little bit different, but they should still behave consistently. A button in Windows is still a button in Linux.
@@ -76,7 +75,7 @@ When the factory method comes into play, you don’t need to rewrite the logic o
 
 For this pattern to work, the base `Dialog` class must work with abstract buttons: a base class or an interface that all concrete buttons follow. This way the code within `Dialog` remains functional, whichever type of buttons it works with.
 
-Of course, you can apply this approach to other UI elements as well. However, with each new factory method you add to the `Dialog`, you get closer to the [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) pattern. Fear not, we’ll talk about this pattern later.
+Of course, you can apply this approach to other UI elements as well. However, with each new factory method you add to the `Dialog`, you get closer to the [Abstract Factory](Abstract%20Factory.md) pattern. Fear not, we’ll talk about this pattern later.
 
 ```text
 // The creator class declares the factory method that must
@@ -215,18 +214,16 @@ Therefore, you need to have a regular method capable of creating new objects as 
 
 ## Relations with Other Patterns
 
-- Many designs start by using [Factory Method](https://refactoring.guru/design-patterns/factory-method) (less complicated and more customizable via subclasses) and evolve toward [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory), [Prototype](https://refactoring.guru/design-patterns/prototype), or [Builder](https://refactoring.guru/design-patterns/builder) (more flexible, but more complicated).
-- [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) classes are often based on a set of [Factory Methods](https://refactoring.guru/design-patterns/factory-method), but you can also use [Prototype](https://refactoring.guru/design-patterns/prototype) to compose the methods on these classes.
-- You can use [Factory Method](https://refactoring.guru/design-patterns/factory-method) along with [Iterator](https://refactoring.guru/design-patterns/iterator) to let collection subclasses return different types of iterators that are compatible with the collections.
-- [Prototype](https://refactoring.guru/design-patterns/prototype) isn’t based on inheritance, so it doesn’t have its drawbacks. On the other hand, *Prototype* requires a complicated initialization of the cloned object. [Factory Method](https://refactoring.guru/design-patterns/factory-method) is based on inheritance but doesn’t require an initialization step.
-- [Factory Method](https://refactoring.guru/design-patterns/factory-method) is a specialization of [Template Method](https://refactoring.guru/design-patterns/template-method). At the same time, a *Factory Method* may serve as a step in a large *Template Method*.
-
-## Code Examples
-
-[![Factory Method in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/factory-method/csharp/example) [![Factory Method in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/factory-method/cpp/example) [![Factory Method in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/factory-method/go/example) [![Factory Method in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/factory-method/java/example) [![Factory Method in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/factory-method/php/example) [![Factory Method in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/factory-method/python/example) [![Factory Method in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/factory-method/ruby/example) [![Factory Method in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/factory-method/rust/example) [![Factory Method in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/factory-method/swift/example) [![Factory Method in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/factory-method/typescript/example)
+- Many designs start by using [Factory Method](#) (less complicated and more customizable via subclasses) and evolve toward [Abstract Factory](Abstract%20Factory.md), [Prototype](Prototype.md), or [Builder](Builder.md) (more flexible, but more complicated).
+- [Abstract Factory](Abstract%20Factory.md) classes are often based on a set of [Factory Methods](#), but you can also use [Prototype](Prototype.md) to compose the methods on these classes.
+- You can use [Factory Method](#) along with [Iterator](Iterator.md) to let collection subclasses return different types of iterators that are compatible with the collections.
+- [Prototype](Prototype.md) isn’t based on inheritance, so it doesn’t have its drawbacks. On the other hand, *Prototype* requires a complicated initialization of the cloned object. [Factory Method](#) is based on inheritance but doesn’t require an initialization step.
+- [Factory Method](#) is a specialization of [Template Method](Template%20Method.md). At the same time, a *Factory Method* may serve as a step in a large *Template Method*.
 
 ## Extra Content
 
-- Read our [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison) if you can’t figure out the difference between various factory patterns and concepts.
+- Read our Factory Comparison if you can’t figure out the difference between various factory patterns and concepts.
+
+## Code Examples
 
 Internal examples for this pattern: [C# example](Factory%20Method/C%23/Example.md)

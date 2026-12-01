@@ -13,7 +13,7 @@ The client code calls the creation methods of a factory object instead of creati
 
 Client code works with factories and products only through their abstract interfaces. This lets the client code work with any product variants, created by the factory object. You just create a new concrete factory class and pass it to the client code.
 
-> If you can’t figure out the difference between various factory patterns and concepts, then read our [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison).
+> If you can’t figure out the difference between various factory patterns and concepts, then read our Factory Comparison.
 
 **Complexity:** ★★☆
 
@@ -38,7 +38,7 @@ This example illustrates the structure of the **Abstract Factory** design patter
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.AbstractFactory.Conceptual
+namespace DesignPatterns.DesignPatterns.AbstractFactory.Conceptual
 {
     // The Abstract Factory interface declares a set of methods that return
     // different abstract products. These products are called a family and are

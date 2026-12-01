@@ -32,7 +32,7 @@ This example illustrates the structure of the **Prototype** design pattern. It f
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Prototype.Conceptual
+namespace DesignPatterns.DesignPatterns.Prototype.Conceptual
 {
     public class Person
     {

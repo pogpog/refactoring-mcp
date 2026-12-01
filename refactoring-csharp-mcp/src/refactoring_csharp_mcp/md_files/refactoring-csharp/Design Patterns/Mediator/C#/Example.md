@@ -30,7 +30,7 @@ This example illustrates the structure of the **Mediator** design pattern. It fo
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Mediator.Conceptual
+namespace DesignPatterns.DesignPatterns.Mediator.Conceptual
 {
     // The Mediator interface declares a method used by components to notify the
     // mediator about various events. The Mediator may react to these events and

@@ -32,7 +32,7 @@ This example illustrates the structure of the **Adapter** design pattern. It foc
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Adapter.Conceptual
+namespace DesignPatterns.DesignPatterns.Adapter.Conceptual
 {
     // The Target defines the domain-specific interface used by the client code.
     public interface ITarget

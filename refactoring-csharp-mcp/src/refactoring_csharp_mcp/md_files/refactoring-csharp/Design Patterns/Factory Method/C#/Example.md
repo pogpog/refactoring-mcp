@@ -9,7 +9,7 @@ date_created: 2026-11-27
 
 The Factory Method defines a method, which should be used for creating objects instead of using a direct constructor call (`new` operator). Subclasses can override this method to change the class of objects that will be created.
 
-> If you can’t figure out the difference between various factory patterns and concepts, then read our [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison).
+> If you can’t figure out the difference between various factory patterns and concepts, then read our Factory Comparison.
 
 **Complexity:** ★☆☆
 
@@ -34,7 +34,7 @@ This example illustrates the structure of the **Factory Method** design pattern.
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.FactoryMethod.Conceptual
+namespace DesignPatterns.DesignPatterns.FactoryMethod.Conceptual
 {
     // The Creator class declares the factory method that is supposed to return
     // an object of a Product class. The Creator's subclasses usually provide

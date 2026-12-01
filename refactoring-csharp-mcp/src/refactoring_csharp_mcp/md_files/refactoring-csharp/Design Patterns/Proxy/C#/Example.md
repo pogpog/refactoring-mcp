@@ -32,7 +32,7 @@ This example illustrates the structure of the **Proxy** design pattern. It focus
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Proxy.Conceptual
+namespace DesignPatterns.DesignPatterns.Proxy.Conceptual
 {
     // The Subject interface declares common operations for both RealSubject and
     // the Proxy. As long as the client works with RealSubject using this

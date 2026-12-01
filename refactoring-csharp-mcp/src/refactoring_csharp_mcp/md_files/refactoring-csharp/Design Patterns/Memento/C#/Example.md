@@ -33,7 +33,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 
-namespace RefactoringGuru.DesignPatterns.Memento.Conceptual
+namespace DesignPatterns.DesignPatterns.Memento.Conceptual
 {
     // The Originator holds some important state that may change over time. It
     // also defines a method for saving the state inside a memento and another

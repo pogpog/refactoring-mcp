@@ -30,7 +30,7 @@ This example illustrates the structure of the **Template Method** design pattern
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.TemplateMethod.Conceptual
+namespace DesignPatterns.DesignPatterns.TemplateMethod.Conceptual
 {
     // The Abstract Class defines a template method that contains a skeleton of
     // some algorithm, composed of calls to (usually) abstract primitive

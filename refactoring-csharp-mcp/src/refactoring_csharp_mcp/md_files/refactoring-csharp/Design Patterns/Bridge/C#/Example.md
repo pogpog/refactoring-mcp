@@ -32,7 +32,7 @@ This example illustrates the structure of the **Bridge** design pattern. It focu
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Bridge.Conceptual
+namespace DesignPatterns.DesignPatterns.Bridge.Conceptual
 {
     // The Abstraction defines the interface for the "control" part of the two
     // class hierarchies. It maintains a reference to an object of the

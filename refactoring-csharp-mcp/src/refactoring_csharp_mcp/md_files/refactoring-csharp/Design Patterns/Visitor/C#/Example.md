@@ -7,7 +7,7 @@ date_created: 2026-11-27
 
 **Visitor** is a behavioral design pattern that allows adding new behaviors to existing class hierarchy without altering any existing code.
 
-> Read why Visitors can’t be simply replaced with method overloading in our article [Visitor and Double Dispatch](https://refactoring.guru/design-patterns/visitor-double-dispatch).
+> Read why Visitors can’t be simply replaced with method overloading in our article Visitor and Double Dispatch.
 
 **Complexity:** ★★★
 
@@ -31,7 +31,7 @@ This example illustrates the structure of the **Visitor** design pattern. It foc
 using System;
 using System.Collections.Generic;
 
-namespace RefactoringGuru.DesignPatterns.Visitor.Conceptual
+namespace DesignPatterns.DesignPatterns.Visitor.Conceptual
 {
     // The Component interface declares an `accept` method that should take the
     // base visitor interface as an argument.

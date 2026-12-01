@@ -32,7 +32,7 @@ This example illustrates the structure of the **Facade** design pattern. It focu
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Facade.Conceptual
+namespace DesignPatterns.DesignPatterns.Facade.Conceptual
 {
     // The Facade class provides a simple interface to the complex logic of one
     // or several subsystems. The Facade delegates the client requests to the

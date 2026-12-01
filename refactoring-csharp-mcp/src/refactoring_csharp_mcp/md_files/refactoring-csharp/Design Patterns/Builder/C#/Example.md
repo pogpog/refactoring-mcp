@@ -33,7 +33,7 @@ This example illustrates the structure of the **Builder** design pattern. It foc
 using System;
 using System.Collections.Generic;
 
-namespace RefactoringGuru.DesignPatterns.Builder.Conceptual
+namespace DesignPatterns.DesignPatterns.Builder.Conceptual
 {
     // The Builder interface specifies methods for creating the different parts
     // of the Product objects.

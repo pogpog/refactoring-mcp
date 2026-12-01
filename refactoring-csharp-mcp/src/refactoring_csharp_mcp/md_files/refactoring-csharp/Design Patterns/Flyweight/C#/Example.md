@@ -36,7 +36,7 @@ using System.Linq;
 using System.Text.Json;
 // Use Json.NET library, you can download it from NuGet Package Manager
 
-namespace RefactoringGuru.DesignPatterns.Flyweight.Conceptual
+namespace DesignPatterns.DesignPatterns.Flyweight.Conceptual
 {
     // The Flyweight stores a common portion of the state (also called intrinsic
     // state) that belongs to multiple real business entities. The Flyweight

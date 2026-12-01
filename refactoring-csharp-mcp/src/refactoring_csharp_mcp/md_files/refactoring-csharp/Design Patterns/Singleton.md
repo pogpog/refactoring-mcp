@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, creational]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/singleton
 ---
 
 # Singleton
@@ -10,7 +9,7 @@ source: https://refactoring.guru/design-patterns/singleton
 
 **Singleton** is a creational design pattern that lets you ensure that a class has only one instance, while providing a global access point to this instance.
 
-![Singleton pattern](https://refactoring.guru/images/patterns/content/singleton/singleton.png?id=108a0b9b5ea5c4426e0afa4504491d6f)
+![Singleton pattern](#)
 
 ## Problem
 
@@ -20,7 +19,7 @@ The Singleton pattern solves two problems at the same time, violating the *Singl
    Here’s how it works: imagine that you created an object, but after a while decided to create a new one. Instead of receiving a fresh object, you’ll get the one you already created.
    Note that this behavior is impossible to implement with a regular constructor since a constructor call **must** always return a new object by design.
 
-![The global access to an object](https://refactoring.guru/images/patterns/content/singleton/singleton-comic-1-en.png?id=157509c5693a657ba465c7a9d58a7c25)
+![The global access to an object](#)
 *Clients may not even realize that they’re working with the same object all the time.*
 
 2. **Provide a global access point to that instance**. Remember those global variables that you (all right, me) used to store some essential objects? While they’re very handy, they’re also very unsafe since any code can potentially overwrite the contents of those variables and crash the app.
@@ -44,8 +43,8 @@ The government is an excellent example of the Singleton pattern. A country can h
 
 ## Structure
 
-![The structure of the Singleton pattern](https://refactoring.guru/images/patterns/diagrams/singleton/structure-en.png?id=4e4306d3a90f40d74c7a4d2d2506b8ec)
-![The structure of the Singleton pattern](https://refactoring.guru/images/patterns/diagrams/singleton/structure-en-indexed.png?id=b0217ae066cd3b757677d119551f9a8f)
+![The structure of the Singleton pattern](#)
+![The structure of the Singleton pattern](#)
 
 1. The **Singleton** class declares the static method `getInstance` that returns the same instance of its own class.
    The Singleton’s constructor should be hidden from the client code. Calling the `getInstance` method should be the only way of getting the Singleton object.
@@ -135,14 +134,12 @@ Note that you can always adjust this limitation and allow creating any number of
 
 ## Relations with Other Patterns
 
-- A [Facade](https://refactoring.guru/design-patterns/facade) class can often be transformed into a [Singleton](https://refactoring.guru/design-patterns/singleton) since a single facade object is sufficient in most cases.
-- [Flyweight](https://refactoring.guru/design-patterns/flyweight) would resemble [Singleton](https://refactoring.guru/design-patterns/singleton) if you somehow managed to reduce all shared states of the objects to just one flyweight object. But there are two fundamental differences between these patterns:
+- A [Facade](Facade.md) class can often be transformed into a [Singleton](#) since a single facade object is sufficient in most cases.
+- [Flyweight](Flyweight.md) would resemble [Singleton](#) if you somehow managed to reduce all shared states of the objects to just one flyweight object. But there are two fundamental differences between these patterns:
   1. There should be only one Singleton instance, whereas a *Flyweight* class can have multiple instances with different intrinsic states.
   2. The *Singleton* object can be mutable. Flyweight objects are immutable.
-- [Abstract Factories](https://refactoring.guru/design-patterns/abstract-factory), [Builders](https://refactoring.guru/design-patterns/builder) and [Prototypes](https://refactoring.guru/design-patterns/prototype) can all be implemented as [Singletons](https://refactoring.guru/design-patterns/singleton).
+- [Abstract Factories](Abstract%20Factory.md), [Builders](Builder.md) and [Prototypes](Prototype.md) can all be implemented as [Singletons](#).
 
 ## Code Examples
-
-[![Singleton in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/singleton/csharp/example) [![Singleton in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/singleton/cpp/example) [![Singleton in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/singleton/go/example) [![Singleton in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/singleton/java/example) [![Singleton in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/singleton/php/example) [![Singleton in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/singleton/python/example) [![Singleton in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/singleton/ruby/example) [![Singleton in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/singleton/rust/example) [![Singleton in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/singleton/swift/example) [![Singleton in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/singleton/typescript/example)
 
 Internal examples for this pattern: [C# example](Singleton/C%23/Example.md)

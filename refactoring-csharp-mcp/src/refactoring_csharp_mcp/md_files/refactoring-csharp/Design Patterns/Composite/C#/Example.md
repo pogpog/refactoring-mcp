@@ -33,7 +33,7 @@ This example illustrates the structure of the **Composite** design pattern. It f
 using System;
 using System.Collections.Generic;
 
-namespace RefactoringGuru.DesignPatterns.Composite.Conceptual
+namespace DesignPatterns.DesignPatterns.Composite.Conceptual
 {
     // The base Component class declares common operations for both simple and
     // complex objects of a composition.

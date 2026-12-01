@@ -32,7 +32,7 @@ The same class behaves incorrectly in a multithreaded environment. Multiple thre
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Singleton.Conceptual.NonThreadSafe
+namespace DesignPatterns.DesignPatterns.Singleton.Conceptual.NonThreadSafe
 {
     // The Singleton class defines the `GetInstance` method that serves as an
     // alternative to constructor and lets clients access the same instance of
@@ -208,4 +208,4 @@ FOO
 
 There are even more special flavors of the Singleton pattern in C#. Take a look at this article to find out more:
 
-[C# in Depth: Implementing Singleton](https://refactoring.guru/csharp-singleton)
+C# in Depth: Implementing Singleton

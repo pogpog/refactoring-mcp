@@ -34,7 +34,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace RefactoringGuru.DesignPatterns.Observer.Conceptual
+namespace DesignPatterns.DesignPatterns.Observer.Conceptual
 {
     public interface IObserver
     {

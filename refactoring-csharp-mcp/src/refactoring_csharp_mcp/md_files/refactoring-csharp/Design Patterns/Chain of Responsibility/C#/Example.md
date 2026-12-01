@@ -33,7 +33,7 @@ This example illustrates the structure of the **Chain of Responsibility** design
 using System;
 using System.Collections.Generic;
 
-namespace RefactoringGuru.DesignPatterns.ChainOfResponsibility.Conceptual
+namespace DesignPatterns.DesignPatterns.ChainOfResponsibility.Conceptual
 {
     // The Handler interface declares a method for building the chain of
     // handlers. It also declares a method for executing a request.

@@ -32,7 +32,7 @@ This example illustrates the structure of the **Command** design pattern. It foc
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Command.Conceptual
+namespace DesignPatterns.DesignPatterns.Command.Conceptual
 {
     // The Command interface declares a method for executing a command.
     public interface ICommand

@@ -32,7 +32,7 @@ This example illustrates the structure of the **Decorator** design pattern. It f
 ```csharp
 using System;
 
-namespace RefactoringGuru.DesignPatterns.Composite.Conceptual
+namespace DesignPatterns.DesignPatterns.Composite.Conceptual
 {
     // The base Component interface defines operations that can be altered by
     // decorators.

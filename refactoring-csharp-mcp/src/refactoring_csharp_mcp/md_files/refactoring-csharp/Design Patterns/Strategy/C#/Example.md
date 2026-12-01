@@ -33,7 +33,7 @@ This example illustrates the structure of the **Strategy** design pattern. It fo
 using System;
 using System.Collections.Generic;
 
-namespace RefactoringGuru.DesignPatterns.Strategy.Conceptual
+namespace DesignPatterns.DesignPatterns.Strategy.Conceptual
 {
     // The Context defines the interface of interest to clients.
     class Context

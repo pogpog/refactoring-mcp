@@ -34,7 +34,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace RefactoringGuru.DesignPatterns.Iterator.Conceptual
+namespace DesignPatterns.DesignPatterns.Iterator.Conceptual
 {
     abstract class Iterator : IEnumerator
     {
