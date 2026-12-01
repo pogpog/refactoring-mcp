@@ -145,7 +145,7 @@ Things to know:
 
 ## Project structure
 
-This server lives in the `refactoring-csharp-mcp/` directory of the [refactoring-mcp](https://github.com/pogpog/refactoring-mcp) repository, alongside the Python, PHP and other language versions.
+This server lives in the `refactoring-csharp-mcp/` directory of the [refactoring-mcp](https://github.com/pogpog/refactoring-mcp) repository, alongside refactoring-core-mcp and the other language servers.
 
 ```text
 refactoring-csharp-mcp/
