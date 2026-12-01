@@ -1,0 +1,23 @@
+[project]
+name = "refactoring-php-mcp"
+version = "0.1.0"
+description = "MCP server exposing a searchable design-pattern knowledge base with PHP examples"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2,<2",             # FastMCP: added in 1.2.0, renamed MCPServer in 2.0
+    "rank-bm25",
+    "sentence-transformers",
+    "numpy",
+]
+
+[project.scripts]
+refactoring-php-mcp = "refactoring_php_mcp.server:main"
+refactoring-php-mcp-index = "refactoring_php_mcp.indexer:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/refactoring_php_mcp"]
