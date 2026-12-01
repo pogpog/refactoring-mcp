@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, behavioral]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/state
 ---
 
 # State
@@ -10,13 +9,13 @@ source: https://refactoring.guru/design-patterns/state
 
 **State** is a behavioral design pattern that lets an object alter its behavior when its internal state changes. It appears as if the object changed its class.
 
-![State Design Pattern](https://refactoring.guru/images/patterns/content/state/state-en.png?id=c323fb8c54e2d57bebf4806c087afb07)
+![State Design Pattern](#)
 
 ## Problem
 
 The State pattern is closely related to the concept of a *Finite-State Machine* .
 
-![Finite-State Machine](https://refactoring.guru/images/patterns/diagrams/state/problem1.png?id=503968745461a0970d1fbb4362dc186f)
+![Finite-State Machine](#)
 *Finite-State Machine.*
 
 The main idea is that, at any given moment, there’s a *finite* number of *states* which a program can be in. Within any unique state, the program behaves differently, and the program can be switched from one state to another instantaneously. However, depending on a current state, the program may or may not switch to certain other states. These switching rules, called *transitions*, are also finite and predetermined.
@@ -27,7 +26,7 @@ You can also apply this approach to objects. Imagine that we have a `Document` c
 - In `Moderation`, it makes the document public, but only if the current user is an administrator.
 - In `Published`, it doesn’t do anything at all.
 
-![Possible states of a document object](https://refactoring.guru/images/patterns/diagrams/state/problem2-en.png?id=8a3cb79b309a9d83276278244cdcb610)
+![Possible states of a document object](#)
 *Possible states and transitions of a document object.*
 
 State machines are usually implemented with lots of conditional statements (`if` or `switch`) that select the appropriate behavior depending on the current state of the object. Usually, this “state” is just a set of values of the object’s fields. Even if you’ve never heard about finite-state machines before, you’ve probably implemented a state at least once. Does the following code structure ring a bell?
@@ -61,12 +60,12 @@ The State pattern suggests that you create new classes for all possible states o
 
 Instead of implementing all behaviors on its own, the original object, called *context*, stores a reference to one of the state objects that represents its current state, and delegates all the state-related work to that object.
 
-![Document delegates the work to a state object](https://refactoring.guru/images/patterns/diagrams/state/solution-en.png?id=2db312e603c026421063dddef065b170)
+![Document delegates the work to a state object](#)
 *Document delegates the work to a state object.*
 
 To transition the context into another state, replace the active state object with another object that represents that new state. This is possible only if all state classes follow the same interface and the context itself works with these objects through that interface.
 
-This structure may look similar to the [Strategy](https://refactoring.guru/design-patterns/strategy) pattern, but there’s one key difference. In the State pattern, the particular states may be aware of each other and initiate transitions from one state to another, whereas strategies almost never know about each other.
+This structure may look similar to the [Strategy](Strategy.md) pattern, but there’s one key difference. In the State pattern, the particular states may be aware of each other and initiate transitions from one state to another, whereas strategies almost never know about each other.
 
 ## Real-World Analogy
 
@@ -78,8 +77,8 @@ The buttons and switches in your smartphone behave differently depending on the 
 
 ## Structure
 
-![Structure of the State design pattern](https://refactoring.guru/images/patterns/diagrams/state/structure-en.png?id=caac48afbc4b2d95829cd7c7eb0dcacf)
-![Structure of the State design pattern](https://refactoring.guru/images/patterns/diagrams/state/structure-en-indexed.png?id=df120eb1fa260d0c86e3187410d98f20)
+![Structure of the State design pattern](#)
+![Structure of the State design pattern](#)
 
 1.
    **Context** stores a reference to one of the concrete state objects and delegates to it all state-specific work. The context communicates with the state object via the state interface. The context exposes a setter for passing it a new state object.
@@ -95,7 +94,7 @@ The buttons and switches in your smartphone behave differently depending on the 
 
 In this example, the **State** pattern lets the same controls of the media player behave differently, depending on the current playback state.
 
-![Structure of the State pattern example](https://refactoring.guru/images/patterns/diagrams/state/example.png?id=1ffdb109b3ebb85d223b9d1651d2034c)
+![Structure of the State pattern example](#)
 *Example of changing object behavior with state objects.*
 
 The main object of the player is always linked to a state object that performs most of the work for the player. Some actions replace the current state object of the player with another, which changes the way the player reacts to user interactions.
@@ -273,12 +272,10 @@ The State pattern lets you compose hierarchies of state classes and reduce dupli
 ## Relations with Other Patterns
 
 -
-  [Bridge](https://refactoring.guru/design-patterns/bridge), [State](https://refactoring.guru/design-patterns/state), [Strategy](https://refactoring.guru/design-patterns/strategy) (and to some degree [Adapter](https://refactoring.guru/design-patterns/adapter)) have very similar structures. Indeed, all of these patterns are based on composition, which is delegating work to other objects. However, they all solve different problems. A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
+  [Bridge](Bridge.md), [State](#), [Strategy](Strategy.md) (and to some degree [Adapter](Adapter.md)) have very similar structures. Indeed, all of these patterns are based on composition, which is delegating work to other objects. However, they all solve different problems. A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
 -
-  [State](https://refactoring.guru/design-patterns/state) can be considered as an extension of [Strategy](https://refactoring.guru/design-patterns/strategy). Both patterns are based on composition: they change the behavior of the context by delegating some work to helper objects. *Strategy* makes these objects completely independent and unaware of each other. However, *State* doesn’t restrict dependencies between concrete states, letting them alter the state of the context at will.
+  [State](#) can be considered as an extension of [Strategy](Strategy.md). Both patterns are based on composition: they change the behavior of the context by delegating some work to helper objects. *Strategy* makes these objects completely independent and unaware of each other. However, *State* doesn’t restrict dependencies between concrete states, letting them alter the state of the context at will.
 
 ## Code Examples
-
-[![State in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/state/csharp/example) [![State in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/state/cpp/example) [![State in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/state/go/example) [![State in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/state/java/example) [![State in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/state/php/example) [![State in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/state/python/example) [![State in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/state/ruby/example) [![State in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/state/rust/example) [![State in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/state/swift/example) [![State in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/state/typescript/example)
 
 Internal examples for this pattern: [TypeScript example](State/TypeScript/Example.md)

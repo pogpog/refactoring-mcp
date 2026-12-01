@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, structural]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/decorator
 ---
 
 # Decorator
@@ -14,7 +13,7 @@ Wrapper
 
 **Decorator** is a structural design pattern that lets you attach new behaviors to objects by placing these objects inside special wrapper objects that contain the behaviors.
 
-![Decorator design pattern](https://refactoring.guru/images/patterns/content/decorator/decorator.png?id=710c66670c7123e0928d3b3758aea79e)
+![Decorator design pattern](#)
 
 ## Problem
 
@@ -22,12 +21,12 @@ Imagine that you’re working on a notification library which lets other program
 
 The initial version of the library was based on the `Notifier` class that had only a few fields, a constructor and a single `send` method. The method could accept a message argument from a client and send the message to a list of emails that were passed to the notifier via its constructor. A third-party app which acted as a client was supposed to create and configure the notifier object once, and then use it each time something important happened.
 
-![Structure of the library before applying the Decorator pattern](https://refactoring.guru/images/patterns/diagrams/decorator/problem1-en.png?id=7658efddaaf43acb64ac63a92025cc1e)
+![Structure of the library before applying the Decorator pattern](#)
 *A program could use the notifier class to send notifications about important events to a predefined set of emails.*
 
 At some point, you realize that users of the library expect more than just email notifications. Many of them would like to receive an SMS about critical issues. Others would like to be notified on Facebook and, of course, the corporate users would love to get Slack notifications.
 
-![Structure of the library after implementing other notification types](https://refactoring.guru/images/patterns/diagrams/decorator/problem2.png?id=ba5d5e106ea8c4848d60e230feca9135)
+![Structure of the library after implementing other notification types](#)
 *Each notification type is implemented as a notifier’s subclass.*
 
 How hard can that be? You extended the `Notifier` class and put the additional notification methods into new subclasses. Now the client was supposed to instantiate the desired notification class and use it for all further notifications.
@@ -36,7 +35,7 @@ But then someone reasonably asked you, “Why can’t you use several notificati
 
 You tried to address that problem by creating special subclasses which combined several notification methods within one class. However, it quickly became apparent that this approach would bloat the code immensely, not only the library code but the client code as well.
 
-![Structure of the library after creating class combinations](https://refactoring.guru/images/patterns/diagrams/decorator/problem3.png?id=f3b3e7a107d870871f2c3167adcb7ccb)
+![Structure of the library after creating class combinations](#)
 *Combinatorial explosion of subclasses.*
 
 You have to find some other way to structure notifications classes so that their number won’t accidentally break some Guinness record.
@@ -52,7 +51,7 @@ One of the ways to overcome these caveats is by using *Aggregation* or *Composit
 
 With this new approach you can easily substitute the linked “helper” object with another, changing the behavior of the container at runtime. An object can use the behavior of various classes, having references to multiple objects and delegating them all kinds of work. Aggregation/composition is the key principle behind many design patterns, including Decorator. On that note, let’s return to the pattern discussion.
 
-![Inheritance vs. Aggregation](https://refactoring.guru/images/patterns/diagrams/decorator/solution1-en.png?id=468e68f1e9ae21649d63dd454500741d)
+![Inheritance vs. Aggregation](#)
 *Inheritance vs. Aggregation*
 
 “Wrapper” is the alternative nickname for the Decorator pattern that clearly expresses the main idea of the pattern. A *wrapper* is an object that can be linked with some *target* object. The wrapper contains the same set of methods as the target and delegates to it all requests it receives. However, the wrapper may alter the result by doing something either before or after it passes the request to the target.
@@ -61,12 +60,12 @@ When does a simple wrapper become the real decorator? As I mentioned, the wrappe
 
 In our notifications example, let’s leave the simple email notification behavior inside the base `Notifier` class, but turn all other notification methods into decorators.
 
-![The solution with the Decorator pattern](https://refactoring.guru/images/patterns/diagrams/decorator/solution2.png?id=cbee4a27080ce3a0bf773482613e1347)
+![The solution with the Decorator pattern](#)
 *Various notification methods become decorators.*
 
 The client code would need to wrap a basic notifier object into a set of decorators that match the client’s preferences. The resulting objects will be structured as a stack.
 
-![Apps might configure complex stacks of notification decorators](https://refactoring.guru/images/patterns/diagrams/decorator/solution3-en.png?id=b7e2e2036435265350ba0c6796162ab5)
+![Apps might configure complex stacks of notification decorators](#)
 *Apps might configure complex stacks of notification decorators.*
 
 The last decorator in the stack would be the object that the client actually works with. Since all decorators implement the same interface as the base notifier, the rest of the client code won’t care whether it works with the “pure” notifier object or the decorated one.
@@ -75,15 +74,15 @@ We could apply the same approach to other behaviors such as formatting messages 
 
 ## Real-World Analogy
 
-![Example of the Decorator pattern](https://refactoring.guru/images/patterns/content/decorator/decorator-comic-1.png?id=80d95baacbfb91f5bcdbdc7814b0c64d)
+![Example of the Decorator pattern](#)
 *You get a combined effect from wearing multiple pieces of clothing.*
 
 Wearing clothes is an example of using decorators. When you’re cold, you wrap yourself in a sweater. If you’re still cold with a sweater, you can wear a jacket on top. If it’s raining, you can put on a raincoat. All of these garments “extend” your basic behavior but aren’t part of you, and you can easily take off any piece of clothing whenever you don’t need it.
 
 ## Structure
 
-![Structure of the Decorator design pattern](https://refactoring.guru/images/patterns/diagrams/decorator/structure.png?id=8c95d894aecce5315cc1b12093a7ea0c)
-![Structure of the Decorator design pattern](https://refactoring.guru/images/patterns/diagrams/decorator/structure-indexed.png?id=09401b230a58f2249e4c9a1195d485a0)
+![Structure of the Decorator design pattern](#)
+![Structure of the Decorator design pattern](#)
 
 1.
    The **Component** declares the common interface for both wrappers and wrapped objects.
@@ -100,7 +99,7 @@ Wearing clothes is an example of using decorators. When you’re cold, you wrap 
 
 In this example, the **Decorator** pattern lets you compress and encrypt sensitive data independently from the code that actually uses this data.
 
-![Structure of the Decorator pattern example](https://refactoring.guru/images/patterns/diagrams/decorator/example.png?id=eec9dc488f00c85f50e764323baa723e)
+![Structure of the Decorator pattern example](#)
 *The encryption and compression decorators example.*
 
 The application wraps the data source object with a pair of decorators. Both wrappers change the way the data is written to and read from the disk:
@@ -277,25 +276,23 @@ Many programming languages have the `final` keyword that can be used to prevent 
 ## Relations with Other Patterns
 
 -
-  [Adapter](https://refactoring.guru/design-patterns/adapter) provides a completely different interface for accessing an existing object. On the other hand, with the [Decorator](https://refactoring.guru/design-patterns/decorator) pattern the interface either stays the same or gets extended. In addition, *Decorator* supports recursive composition, which isn’t possible when you use *Adapter*.
+  [Adapter](Adapter.md) provides a completely different interface for accessing an existing object. On the other hand, with the [Decorator](#) pattern the interface either stays the same or gets extended. In addition, *Decorator* supports recursive composition, which isn’t possible when you use *Adapter*.
 -
-  With [Adapter](https://refactoring.guru/design-patterns/adapter) you access an existing object via different interface. With [Proxy](https://refactoring.guru/design-patterns/proxy), the interface stays the same. With [Decorator](https://refactoring.guru/design-patterns/decorator) you access the object via an enhanced interface.
+  With [Adapter](Adapter.md) you access an existing object via different interface. With [Proxy](Proxy.md), the interface stays the same. With [Decorator](#) you access the object via an enhanced interface.
 -
-  [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility) and [Decorator](https://refactoring.guru/design-patterns/decorator) have very similar class structures. Both patterns rely on recursive composition to pass the execution through a series of objects. However, there are several crucial differences.
+  [Chain of Responsibility](Chain%20of%20Responsibility.md) and [Decorator](#) have very similar class structures. Both patterns rely on recursive composition to pass the execution through a series of objects. However, there are several crucial differences.
   The *CoR* handlers can execute arbitrary operations independently of each other. They can also stop passing the request further at any point. On the other hand, various *Decorators* can extend the object’s behavior while keeping it consistent with the base interface. In addition, decorators aren’t allowed to break the flow of the request.
 -
-  [Composite](https://refactoring.guru/design-patterns/composite) and [Decorator](https://refactoring.guru/design-patterns/decorator) have similar structure diagrams since both rely on recursive composition to organize an open-ended number of objects.
+  [Composite](Composite.md) and [Decorator](#) have similar structure diagrams since both rely on recursive composition to organize an open-ended number of objects.
   A *Decorator* is like a *Composite* but only has one child component. There’s another significant difference: *Decorator* adds additional responsibilities to the wrapped object, while *Composite* just “sums up” its children’s results.
   However, the patterns can also cooperate: you can use *Decorator* to extend the behavior of a specific object in the *Composite* tree.
 -
-  Designs that make heavy use of [Composite](https://refactoring.guru/design-patterns/composite) and [Decorator](https://refactoring.guru/design-patterns/decorator) can often benefit from using [Prototype](https://refactoring.guru/design-patterns/prototype). Applying the pattern lets you clone complex structures instead of re-constructing them from scratch.
+  Designs that make heavy use of [Composite](Composite.md) and [Decorator](#) can often benefit from using [Prototype](Prototype.md). Applying the pattern lets you clone complex structures instead of re-constructing them from scratch.
 -
-  [Decorator](https://refactoring.guru/design-patterns/decorator) lets you change the skin of an object, while [Strategy](https://refactoring.guru/design-patterns/strategy) lets you change the guts.
+  [Decorator](#) lets you change the skin of an object, while [Strategy](Strategy.md) lets you change the guts.
 -
-  [Decorator](https://refactoring.guru/design-patterns/decorator) and [Proxy](https://refactoring.guru/design-patterns/proxy) have similar structures, but very different intents. Both patterns are built on the composition principle, where one object is supposed to delegate some of the work to another. The difference is that a *Proxy* usually manages the life cycle of its service object on its own, whereas the composition of *Decorators* is always controlled by the client.
+  [Decorator](#) and [Proxy](Proxy.md) have similar structures, but very different intents. Both patterns are built on the composition principle, where one object is supposed to delegate some of the work to another. The difference is that a *Proxy* usually manages the life cycle of its service object on its own, whereas the composition of *Decorators* is always controlled by the client.
 
 ## Code Examples
-
-[![Decorator in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/decorator/csharp/example) [![Decorator in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/decorator/cpp/example) [![Decorator in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/decorator/go/example) [![Decorator in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/decorator/java/example) [![Decorator in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/decorator/php/example) [![Decorator in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/decorator/python/example) [![Decorator in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/decorator/ruby/example) [![Decorator in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/decorator/rust/example) [![Decorator in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/decorator/swift/example) [![Decorator in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/decorator/typescript/example)
 
 Internal examples for this pattern: [TypeScript example](Decorator/TypeScript/Example.md)

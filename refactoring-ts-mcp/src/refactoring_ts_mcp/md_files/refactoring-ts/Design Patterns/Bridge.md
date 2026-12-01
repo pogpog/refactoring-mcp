@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, structural]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/bridge
 ---
 
 # Bridge
@@ -10,7 +9,7 @@ source: https://refactoring.guru/design-patterns/bridge
 
 **Bridge** is a structural design pattern that lets you split a large class or a set of closely related classes into two separate hierarchies—abstraction and implementation—which can be developed independently of each other.
 
-![Bridge design pattern](https://refactoring.guru/images/patterns/content/bridge/bridge.png?id=bd543d4fb32e11647767301581a5ad54)
+![Bridge design pattern](#)
 
 ## Problem
 
@@ -18,7 +17,7 @@ source: https://refactoring.guru/design-patterns/bridge
 
 Say you have a geometric `Shape` class with a pair of subclasses: `Circle` and `Square`. You want to extend this class hierarchy to incorporate colors, so you plan to create `Red` and `Blue` shape subclasses. However, since you already have two subclasses, you’ll need to create four class combinations such as `BlueCircle` and `RedSquare`.
 
-![Bridge pattern problem](https://refactoring.guru/images/patterns/diagrams/bridge/problem-en.png?id=81f8ed6e6f5d673e15203b22a7a3c502)
+![Bridge pattern problem](#)
 *Number of class combinations grows in geometric progression.*
 
 Adding new shape types and colors to the hierarchy will grow it exponentially. For example, to add a triangle shape you’d need to introduce two subclasses, one for each color. And after that, adding a new color would require creating three subclasses, one for each shape type. The further we go, the worse it becomes.
@@ -29,7 +28,7 @@ This problem occurs because we’re trying to extend the shape classes in two in
 
 The Bridge pattern attempts to solve this problem by switching from inheritance to the object composition. What this means is that you extract one of the dimensions into a separate class hierarchy, so that the original classes will reference an object of the new hierarchy, instead of having all of its state and behaviors within one class.
 
-![Solution suggested by the Bridge pattern](https://refactoring.guru/images/patterns/diagrams/bridge/solution-en.png?id=b72caae18c400d6088072f2f3adda7cd)
+![Solution suggested by the Bridge pattern](#)
 *You can prevent the explosion of a class hierarchy by transforming it into several related hierarchies.*
 
 Following this approach, we can extract the color-related code into its own class with two subclasses: `Red` and `Blue`. The `Shape` class then gets a reference field pointing to one of the color objects. Now the shape can delegate any color-related work to the linked color object. That reference will act as a bridge between the `Shape` and `Color` classes. From now on, adding new colors won’t require changing the shape hierarchy, and vice versa.
@@ -51,7 +50,7 @@ Generally speaking, you can extend such an app in two independent directions:
 
 In a worst-case scenario, this app might look like a giant spaghetti bowl, where hundreds of conditionals connect different types of GUI with various APIs all over the code.
 
-![Managing changes is much easier in modular code](https://refactoring.guru/images/patterns/content/bridge/bridge-3-en.png?id=15b8262114938f7bef6602af33f0a62e)
+![Managing changes is much easier in modular code](#)
 *Making even a simple change to a monolithic codebase is pretty hard because you must understand the entire thing very well. Making changes to smaller, well-defined modules is much easier.*
 
 You can bring order to this chaos by extracting the code related to specific interface-platform combinations into separate classes. However, soon you’ll discover that there are *lots* of these classes. The class hierarchy will grow exponentially because adding a new GUI or supporting a different API would require creating more and more classes.
@@ -61,7 +60,7 @@ Let’s try to solve this issue with the Bridge pattern. It suggests that we div
 - Abstraction: the GUI layer of the app.
 - Implementation: the operating systems’ APIs.
 
-![Cross-platform architecture](https://refactoring.guru/images/patterns/content/bridge/bridge-2-en.png?id=5c5aef57ca6aa8c3c97fd8922fc8bb58)
+![Cross-platform architecture](#)
 *One of the ways to structure a cross-platform application.*
 
 The abstraction object controls the appearance of the app, delegating the actual work to the linked implementation object. Different implementations are interchangeable as long as they follow a common interface, enabling the same GUI to work under Windows and Linux.
@@ -70,8 +69,8 @@ As a result, you can change the GUI classes without touching the API-related cla
 
 ## Structure
 
-![Bridge design pattern](https://refactoring.guru/images/patterns/diagrams/bridge/structure-en.png?id=827afa4b40008dc29d26fe0f4d41b9cc)
-![Bridge design pattern](https://refactoring.guru/images/patterns/diagrams/bridge/structure-en-indexed.png?id=0461ee029a15b02e03e9735f2ca576d4)
+![Bridge design pattern](#)
+![Bridge design pattern](#)
 
 1.
    The **Abstraction** provides high-level control logic. It relies on the implementation object to do the actual low-level work.
@@ -89,7 +88,7 @@ As a result, you can change the GUI classes without touching the API-related cla
 
 This example illustrates how the **Bridge** pattern can help divide the monolithic code of an app that manages devices and their remote controls. The `Device` classes act as the implementation, whereas the `Remote`s act as the abstraction.
 
-![Structure of the Bridge pattern example](https://refactoring.guru/images/patterns/diagrams/bridge/example-en.png?id=89c406a189c45885004d7fa094f616b1)
+![Structure of the Bridge pattern example](#)
 *The original class hierarchy is divided into two parts: devices and remote controls.*
 
 The base remote control class declares a reference field that links it with a device object. All remotes work with the devices via the general device interface, which lets the same remote support multiple device types.
@@ -178,7 +177,7 @@ Use the Bridge if you need to be able to switch implementations at runtime.
 
 Although it’s optional, the Bridge pattern lets you replace the implementation object inside the abstraction. It’s as easy as assigning a new value to a field.
 
-By the way, this last item is the main reason why so many people confuse the Bridge with the [Strategy](https://refactoring.guru/design-patterns/strategy) pattern. Remember that a pattern is more than just a certain way to structure your classes. It may also communicate intent and a problem being addressed.
+By the way, this last item is the main reason why so many people confuse the Bridge with the [Strategy](Strategy.md) pattern. Remember that a pattern is more than just a certain way to structure your classes. It may also communicate intent and a problem being addressed.
 
 ## How to Implement
 
@@ -209,16 +208,14 @@ By the way, this last item is the main reason why so many people confuse the Bri
 ## Relations with Other Patterns
 
 -
-  [Bridge](https://refactoring.guru/design-patterns/bridge) is usually designed up-front, letting you develop parts of an application independently of each other. On the other hand, [Adapter](https://refactoring.guru/design-patterns/adapter) is commonly used with an existing app to make some otherwise-incompatible classes work together nicely.
+  [Bridge](#) is usually designed up-front, letting you develop parts of an application independently of each other. On the other hand, [Adapter](Adapter.md) is commonly used with an existing app to make some otherwise-incompatible classes work together nicely.
 -
-  [Bridge](https://refactoring.guru/design-patterns/bridge), [State](https://refactoring.guru/design-patterns/state), [Strategy](https://refactoring.guru/design-patterns/strategy) (and to some degree [Adapter](https://refactoring.guru/design-patterns/adapter)) have very similar structures. Indeed, all of these patterns are based on composition, which is delegating work to other objects. However, they all solve different problems. A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
+  [Bridge](#), [State](State.md), [Strategy](Strategy.md) (and to some degree [Adapter](Adapter.md)) have very similar structures. Indeed, all of these patterns are based on composition, which is delegating work to other objects. However, they all solve different problems. A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
 -
-  You can use [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) along with [Bridge](https://refactoring.guru/design-patterns/bridge). This pairing is useful when some abstractions defined by *Bridge* can only work with specific implementations. In this case, *Abstract Factory* can encapsulate these relations and hide the complexity from the client code.
+  You can use [Abstract Factory](Abstract%20Factory.md) along with [Bridge](#). This pairing is useful when some abstractions defined by *Bridge* can only work with specific implementations. In this case, *Abstract Factory* can encapsulate these relations and hide the complexity from the client code.
 -
-  You can combine [Builder](https://refactoring.guru/design-patterns/builder) with [Bridge](https://refactoring.guru/design-patterns/bridge): the director class plays the role of the abstraction, while different builders act as implementations.
+  You can combine [Builder](Builder.md) with [Bridge](#): the director class plays the role of the abstraction, while different builders act as implementations.
 
 ## Code Examples
-
-[![Bridge in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/bridge/csharp/example) [![Bridge in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/bridge/cpp/example) [![Bridge in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/bridge/go/example) [![Bridge in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/bridge/java/example) [![Bridge in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/bridge/php/example) [![Bridge in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/bridge/python/example) [![Bridge in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/bridge/ruby/example) [![Bridge in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/bridge/rust/example) [![Bridge in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/bridge/swift/example) [![Bridge in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/bridge/typescript/example)
 
 Internal examples for this pattern: [TypeScript example](Bridge/TypeScript/Example.md)

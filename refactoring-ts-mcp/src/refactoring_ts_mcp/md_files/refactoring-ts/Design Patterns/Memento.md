@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, behavioral]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/memento
 ---
 
 # Memento
@@ -14,7 +13,7 @@ Snapshot
 
 **Memento** is a behavioral design pattern that lets you save and restore the previous state of an object without revealing the details of its implementation.
 
-![Memento design pattern](https://refactoring.guru/images/patterns/content/memento/memento-en.png?id=e51abf6a98a5b1f91e0f3a000f113e1a)
+![Memento design pattern](#)
 
 ## Problem
 
@@ -22,14 +21,14 @@ Imagine that you’re creating a text editor app. In addition to simple text edi
 
 At some point, you decided to let users undo any operations carried out on the text. This feature has become so common over the years that nowadays people expect every app to have it. For the implementation, you chose to take the direct approach. Before performing any operation, the app records the state of all objects and saves it in some storage. Later, when a user decides to revert an action, the app fetches the latest snapshot from the history and uses it to restore the state of all objects.
 
-![Reverting operations in the editor](https://refactoring.guru/images/patterns/diagrams/memento/problem1-en.png?id=e0d795264bcc87b62a27e41d89d54899)
+![Reverting operations in the editor](#)
 *Before executing an operation, the app saves a snapshot of the objects’ state, which can later be used to restore objects to their previous state.*
 
 Let’s think about those state snapshots. How exactly would you produce one? You’d probably need to go over all the fields in an object and copy their values into storage. However, this would only work if the object had quite relaxed access restrictions to its contents. Unfortunately, most real objects won’t let others peek inside them that easily, hiding all significant data in private fields.
 
 Ignore that problem for now and let’s assume that our objects behave like hippies: preferring open relations and keeping their state public. While this approach would solve the immediate problem and let you produce snapshots of objects’ states at will, it still has some serious issues. In the future, you might decide to refactor some of the editor classes, or add or remove some of the fields. Sounds easy, but this would also require changing the classes responsible for copying the state of the affected objects.
 
-![How to make a copy of the object's private state?](https://refactoring.guru/images/patterns/diagrams/memento/problem2-en.png?id=a1c8258832f35d27f1a566322b34bf78)
+![How to make a copy of the object's private state?](#)
 *How to make a copy of the object’s private state?*
 
 But there’s more. Let’s consider the actual “snapshots” of the editor’s state. What data does it contain? At a bare minimum, it must contain the actual text, cursor coordinates, current scroll position, etc. To make a snapshot, you’d need to collect these values and put them into some kind of container.
@@ -46,7 +45,7 @@ The Memento pattern delegates creating the state snapshots to the actual owner o
 
 The pattern suggests storing the copy of the object’s state in a special object called *memento*. The contents of the memento aren’t accessible to any other object except the one that produced it. Other objects must communicate with mementos using a limited interface which may allow fetching the snapshot’s metadata (creation time, the name of the performed operation, etc.), but not the original object’s state contained in the snapshot.
 
-![The originator has full access to the memento, whereas the caretaker can only access the metadata](https://refactoring.guru/images/patterns/diagrams/memento/solution-en.png?id=b8adab0fc6d22cf8d630e560b9a8fafd)
+![The originator has full access to the memento, whereas the caretaker can only access the metadata](#)
 *The originator has full access to the memento, whereas the caretaker can only access the metadata.*
 
 Such a restrictive policy lets you store mementos inside other objects, usually called *caretakers*. Since the caretaker works with the memento only via the limited interface, it’s not able to tamper with the state stored inside the memento. At the same time, the originator has access to all fields inside the memento, allowing it to restore its previous state at will.
@@ -61,8 +60,8 @@ When a user triggers the undo, the history grabs the most recent memento from th
 
 The classic implementation of the pattern relies on support for nested classes, available in many popular programming languages (such as C++, C#, and Java).
 
-![Memento based on nested classes](https://refactoring.guru/images/patterns/diagrams/memento/structure1.png?id=4b4a42363a005b617d4df06689787385)
-![Memento based on nested classes](https://refactoring.guru/images/patterns/diagrams/memento/structure1-indexed.png?id=f79a8356b087ae6b004aec42b787ae2e)
+![Memento based on nested classes](#)
+![Memento based on nested classes](#)
 
 1.
    The **Originator** class can produce snapshots of its own state, as well as restore its state from snapshots when needed.
@@ -78,8 +77,8 @@ The classic implementation of the pattern relies on support for nested classes, 
 
 There’s an alternative implementation, suitable for programming languages that don’t support nested classes (yeah, PHP, I’m talking about you).
 
-![Memento without nested classes](https://refactoring.guru/images/patterns/diagrams/memento/structure2.png?id=fcff71cb648389be2e302fbe55e2f847)
-![Memento without nested classes](https://refactoring.guru/images/patterns/diagrams/memento/structure2-indexed.png?id=2c98b4f64b03f2a30e159de31ca9f718)
+![Memento without nested classes](#)
+![Memento without nested classes](#)
 
 1.
    In the absence of nested classes, you can restrict access to the memento’s fields by establishing a convention that caretakers can work with a memento only through an explicitly declared intermediary interface, which would only declare methods related to the memento’s metadata.
@@ -90,8 +89,8 @@ There’s an alternative implementation, suitable for programming languages that
 
 There’s another implementation which is useful when you don’t want to leave even the slightest chance of other classes accessing the state of the originator through the memento.
 
-![Memento with strict encapsulation](https://refactoring.guru/images/patterns/diagrams/memento/structure3.png?id=6c3ef6a916be8c8ec6d6659d19a6a79f)
-![Memento with strict encapsulation](https://refactoring.guru/images/patterns/diagrams/memento/structure3-indexed.png?id=17e84b0ef89a41bb3fb844c8d7a445ad)
+![Memento with strict encapsulation](#)
+![Memento with strict encapsulation](#)
 
 1.
    This implementation allows having multiple types of originators and mementos. Each originator works with a corresponding memento class. Neither originators nor mementos expose their state to anyone.
@@ -102,9 +101,9 @@ There’s another implementation which is useful when you don’t want to leave 
 
 ## Pseudocode
 
-This example uses the Memento pattern alongside the [Command](https://refactoring.guru/design-patterns/command) pattern for storing snapshots of the complex text editor’s state and restoring an earlier state from these snapshots when needed.
+This example uses the Memento pattern alongside the [Command](Command.md) pattern for storing snapshots of the complex text editor’s state and restoring an earlier state from these snapshots when needed.
 
-![Structure of the Memento example](https://refactoring.guru/images/patterns/diagrams/memento/example.png?id=fb2196b065f374a1c2a64a0943463760)
+![Structure of the Memento example](#)
 *Saving snapshots of the text editor’s state.*
 
 The command objects act as caretakers. They fetch the editor’s memento before executing operations related to commands. When a user attempts to undo the most recent command, the editor can use the memento stored in that command to revert itself to the previous state.
@@ -212,14 +211,12 @@ The Memento makes the object itself responsible for creating a snapshot of its s
 ## Relations with Other Patterns
 
 -
-  You can use [Command](https://refactoring.guru/design-patterns/command) and [Memento](https://refactoring.guru/design-patterns/memento) together when implementing “undo”. In this case, commands are responsible for performing various operations over a target object, while mementos save the state of that object just before a command gets executed.
+  You can use [Command](Command.md) and [Memento](#) together when implementing “undo”. In this case, commands are responsible for performing various operations over a target object, while mementos save the state of that object just before a command gets executed.
 -
-  You can use [Memento](https://refactoring.guru/design-patterns/memento) along with [Iterator](https://refactoring.guru/design-patterns/iterator) to capture the current iteration state and roll it back if necessary.
+  You can use [Memento](#) along with [Iterator](Iterator.md) to capture the current iteration state and roll it back if necessary.
 -
-  Sometimes [Prototype](https://refactoring.guru/design-patterns/prototype) can be a simpler alternative to [Memento](https://refactoring.guru/design-patterns/memento). This works if the object, the state of which you want to store in the history, is fairly straightforward and doesn’t have links to external resources, or the links are easy to re-establish.
+  Sometimes [Prototype](Prototype.md) can be a simpler alternative to [Memento](#). This works if the object, the state of which you want to store in the history, is fairly straightforward and doesn’t have links to external resources, or the links are easy to re-establish.
 
 ## Code Examples
-
-[![Memento in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/memento/csharp/example) [![Memento in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/memento/cpp/example) [![Memento in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/memento/go/example) [![Memento in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/memento/java/example) [![Memento in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/memento/php/example) [![Memento in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/memento/python/example) [![Memento in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/memento/ruby/example) [![Memento in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/memento/rust/example) [![Memento in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/memento/swift/example) [![Memento in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/memento/typescript/example)
 
 Internal examples for this pattern: [TypeScript example](Memento/TypeScript/Example.md)
