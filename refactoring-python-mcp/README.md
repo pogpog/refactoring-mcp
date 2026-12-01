@@ -116,7 +116,7 @@ uvx --from "git+https://github.com/pogpog/refactoring-mcp#subdirectory=refactori
 
 If you use more than one vault, give each its own `REFACTORING_PYTHON_MCP_INDEX_DIR`. Otherwise they keep overwriting each other's index.
 
-In a custom vault, each page's category is its first folder. If all the pages sit inside one wrapper folder, the folder below it is used. Pages directly in the vault's top folder are listed under `Refactoring`.
+In a custom vault, each page's category is its first folder. If all the pages sit inside one wrapper folder, the folder below it is used. Pages directly in the vault's top folder are listed under `Design Patterns`.
 
 ## How it works
 

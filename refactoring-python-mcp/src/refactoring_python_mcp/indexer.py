@@ -229,14 +229,14 @@ def get_page(name: str) -> str | None:
 
 
 # Category for pages that sit directly in the content root rather than in a
-# category folder (in the bundled vault: the refactoring techniques).
-ROOT_CATEGORY = "Refactoring"
+# category folder (in the bundled vault: the Design Patterns landing page).
+ROOT_CATEGORY = "Design Patterns"
 
 
 def _content_root() -> Path:
     """The vault root, skipping a lone wrapper folder.
 
-    The bundled vault is md_files/refactoring-python/{Smells,Design Patterns,...}.
+    The bundled vault is md_files/refactoring-python/{Design Patterns,...}.
     Without skipping the wrapper, every page would get the category
     "refactoring-python" and the category filter would be useless.
     """
