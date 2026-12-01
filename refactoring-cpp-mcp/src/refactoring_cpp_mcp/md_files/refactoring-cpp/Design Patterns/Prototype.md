@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, creational]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/prototype
 ---
 
 # Prototype
@@ -14,7 +13,7 @@ Clone
 
 **Prototype** is a creational design pattern that lets you copy existing objects without making your code dependent on their classes.
 
-![Prototype Design Pattern](https://refactoring.guru/images/patterns/content/prototype/prototype.png?id=e912b1ada20bbf7b2ffc09e93b9fab20)
+![Prototype Design Pattern](#)
 
 ## Problem
 
@@ -22,7 +21,7 @@ Say you have an object, and you want to create an exact copy of it. How would yo
 
 Nice! But there’s a catch. Not all objects can be copied that way because some of the object’s fields may be private and not visible from outside of the object itself.
 
-![What can go wrong when copying things "from the outside"?](https://refactoring.guru/images/patterns/content/prototype/prototype-comic-1-en.png?id=4cc45ae42e26cc9533a6ac540713d1fa)
+![What can go wrong when copying things "from the outside"?](#)
 *Copying an object “from the outside” isn’t always possible.*
 
 There’s one more problem with the direct approach. Since you have to know the object’s class to create a duplicate, your code becomes dependent on that class. If the extra dependency doesn’t scare you, there’s another catch. Sometimes you only know the interface that the object follows, but not its concrete class, when, for example, a parameter in a method accepts any objects that follow some interface.
@@ -35,7 +34,7 @@ The implementation of the `clone` method is very similar in all classes. The met
 
 An object that supports cloning is called a *prototype*. When your objects have dozens of fields and hundreds of possible configurations, cloning them might serve as an alternative to subclassing.
 
-![Pre-built prototypes](https://refactoring.guru/images/patterns/content/prototype/prototype-comic-2-en.png?id=e1df2dc39404c5eb2d485b7ae7c9914f)
+![Pre-built prototypes](#)
 *Pre-built prototypes can be an alternative to subclassing.*
 
 Here’s how it works: you create a set of objects, configured in various ways. When you need an object like the one you’ve configured, you just clone a prototype instead of constructing a new object from scratch.
@@ -44,7 +43,7 @@ Here’s how it works: you create a set of objects, configured in various ways. 
 
 In real life, prototypes are used for performing various tests before starting mass production of a product. However, in this case, prototypes don’t participate in any actual production, playing a passive role instead.
 
-![The cell division](https://refactoring.guru/images/patterns/content/prototype/prototype-comic-3-en.png?id=ff16dedbd0c10944d27bf87d2adcf8a6)
+![The cell division](#)
 *The division of a cell.*
 
 Since industrial prototypes don’t really copy themselves, a much closer analogy to the pattern is the process of mitotic cell division (biology, remember?). After mitotic division, a pair of identical cells is formed. The original cell acts as a prototype and takes an active role in creating the copy.
@@ -53,8 +52,8 @@ Since industrial prototypes don’t really copy themselves, a much closer analog
 
 #### Basic implementation
 
-![The structure of the Prototype design pattern](https://refactoring.guru/images/patterns/diagrams/prototype/structure.png?id=088102c5e9785ff45debbbce86f4df81)
-![The structure of the Prototype design pattern](https://refactoring.guru/images/patterns/diagrams/prototype/structure-indexed.png?id=0e1c809842f5c43aca0541a2eba1f844)
+![The structure of the Prototype design pattern](#)
+![The structure of the Prototype design pattern](#)
 
 1. The **Prototype** interface declares the cloning methods. In most cases, it’s a single `clone` method.
 2. The **Concrete Prototype** class implements the cloning method. In addition to copying the original object’s data to the clone, this method may also handle some edge cases of the cloning process related to cloning linked objects, untangling recursive dependencies, etc.
@@ -62,8 +61,8 @@ Since industrial prototypes don’t really copy themselves, a much closer analog
 
 #### Prototype registry implementation
 
-![The prototype registry](https://refactoring.guru/images/patterns/diagrams/prototype/structure-prototype-cache.png?id=609c2af5d14ed55dcbb218a00f98e7d5)
-![The prototype registry](https://refactoring.guru/images/patterns/diagrams/prototype/structure-prototype-cache-indexed.png?id=10a4a84a1a318f59dbc2b806fc936d04)
+![The prototype registry](#)
+![The prototype registry](#)
 
 1. The **Prototype Registry** provides an easy way to access frequently-used prototypes. It stores a set of pre-built objects that are ready to be copied. The simplest prototype registry is a `name → prototype` hash map. However, if you need better search criteria than a simple name, you can build a much more robust version of the registry.
 
@@ -71,7 +70,7 @@ Since industrial prototypes don’t really copy themselves, a much closer analog
 
 In this example, the **Prototype** pattern lets you produce exact copies of geometric objects, without coupling the code to their classes.
 
-![The structure of the Prototype pattern example](https://refactoring.guru/images/patterns/diagrams/prototype/example.png?id=47bc6c1058cb100b81e675b5ca6bda6c)
+![The structure of the Prototype pattern example](#)
 *Cloning a set of objects that belong to a class hierarchy.*
 
 All shape classes follow the same interface, which provides a cloning method. A subclass may call the parent’s cloning method before copying its own field values to the resulting object.
@@ -207,16 +206,14 @@ The Prototype pattern lets you use a set of pre-built objects configured in vari
 
 ## Relations with Other Patterns
 
-- Many designs start by using [Factory Method](https://refactoring.guru/design-patterns/factory-method) (less complicated and more customizable via subclasses) and evolve toward [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory), [Prototype](https://refactoring.guru/design-patterns/prototype), or [Builder](https://refactoring.guru/design-patterns/builder) (more flexible, but more complicated).
-- [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) classes are often based on a set of [Factory Methods](https://refactoring.guru/design-patterns/factory-method), but you can also use [Prototype](https://refactoring.guru/design-patterns/prototype) to compose the methods on these classes.
-- [Prototype](https://refactoring.guru/design-patterns/prototype) can help when you need to save copies of [Commands](https://refactoring.guru/design-patterns/command) into history.
-- Designs that make heavy use of [Composite](https://refactoring.guru/design-patterns/composite) and [Decorator](https://refactoring.guru/design-patterns/decorator) can often benefit from using [Prototype](https://refactoring.guru/design-patterns/prototype). Applying the pattern lets you clone complex structures instead of re-constructing them from scratch.
-- [Prototype](https://refactoring.guru/design-patterns/prototype) isn’t based on inheritance, so it doesn’t have its drawbacks. On the other hand, *Prototype* requires a complicated initialization of the cloned object. [Factory Method](https://refactoring.guru/design-patterns/factory-method) is based on inheritance but doesn’t require an initialization step.
-- Sometimes [Prototype](https://refactoring.guru/design-patterns/prototype) can be a simpler alternative to [Memento](https://refactoring.guru/design-patterns/memento). This works if the object, the state of which you want to store in the history, is fairly straightforward and doesn’t have links to external resources, or the links are easy to re-establish.
-- [Abstract Factories](https://refactoring.guru/design-patterns/abstract-factory), [Builders](https://refactoring.guru/design-patterns/builder) and [Prototypes](https://refactoring.guru/design-patterns/prototype) can all be implemented as [Singletons](https://refactoring.guru/design-patterns/singleton).
+- Many designs start by using [Factory Method](Factory%20Method.md) (less complicated and more customizable via subclasses) and evolve toward [Abstract Factory](Abstract%20Factory.md), [Prototype](#), or [Builder](Builder.md) (more flexible, but more complicated).
+- [Abstract Factory](Abstract%20Factory.md) classes are often based on a set of [Factory Methods](Factory%20Method.md), but you can also use [Prototype](#) to compose the methods on these classes.
+- [Prototype](#) can help when you need to save copies of [Commands](Command.md) into history.
+- Designs that make heavy use of [Composite](Composite.md) and [Decorator](Decorator.md) can often benefit from using [Prototype](#). Applying the pattern lets you clone complex structures instead of re-constructing them from scratch.
+- [Prototype](#) isn’t based on inheritance, so it doesn’t have its drawbacks. On the other hand, *Prototype* requires a complicated initialization of the cloned object. [Factory Method](Factory%20Method.md) is based on inheritance but doesn’t require an initialization step.
+- Sometimes [Prototype](#) can be a simpler alternative to [Memento](Memento.md). This works if the object, the state of which you want to store in the history, is fairly straightforward and doesn’t have links to external resources, or the links are easy to re-establish.
+- [Abstract Factories](Abstract%20Factory.md), [Builders](Builder.md) and [Prototypes](#) can all be implemented as [Singletons](Singleton.md).
 
 ## Code Examples
-
-[![Prototype in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/prototype/csharp/example) [![Prototype in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/prototype/cpp/example) [![Prototype in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/prototype/go/example) [![Prototype in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/prototype/java/example) [![Prototype in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/prototype/php/example) [![Prototype in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/prototype/python/example) [![Prototype in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/prototype/ruby/example) [![Prototype in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/prototype/rust/example) [![Prototype in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/prototype/swift/example) [![Prototype in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/prototype/typescript/example)
 
 Internal examples for this pattern: [C++ example](Prototype/C++/Example.md)

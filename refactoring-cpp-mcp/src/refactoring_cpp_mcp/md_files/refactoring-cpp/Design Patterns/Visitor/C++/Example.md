@@ -7,7 +7,7 @@ date_created: 2026-11-27
 
 **Visitor** is a behavioral design pattern that allows adding new behaviors to existing class hierarchy without altering any existing code.
 
-> Read why Visitors can’t be simply replaced with method overloading in our article [Visitor and Double Dispatch](https://refactoring.guru/design-patterns/visitor-double-dispatch).
+> Read why Visitors can’t be simply replaced with method overloading in our article Visitor and Double Dispatch.
 
 **Complexity:** ★★★
 

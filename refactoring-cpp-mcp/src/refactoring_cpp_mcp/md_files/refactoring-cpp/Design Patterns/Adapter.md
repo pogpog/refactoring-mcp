@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, structural]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/adapter
 ---
 
 # Adapter
@@ -14,7 +13,7 @@ Wrapper
 
 **Adapter** is a structural design pattern that allows objects with incompatible interfaces to collaborate.
 
-![Adapter design pattern](https://refactoring.guru/images/patterns/content/adapter/adapter-en.png?id=11ef6ae6177291834323e3f918c47cd2)
+![Adapter design pattern](#)
 
 ## Problem
 
@@ -22,7 +21,7 @@ Imagine that you’re creating a stock market monitoring app. The app downloads 
 
 At some point, you decide to improve the app by integrating a smart 3rd-party analytics library. But there’s a catch: the analytics library only works with data in JSON format.
 
-![The structure of the app before integration with the analytics library](https://refactoring.guru/images/patterns/diagrams/adapter/problem-en.png?id=60d01f6c72ba85030cd52d5955caa3d8)
+![The structure of the app before integration with the analytics library](#)
 *You can’t use the analytics library “as is” because it expects the data in a format that’s incompatible with your app.*
 
 You could change the library to work with XML. However, this might break some existing code that relies on the library. And worse, you might not have access to the library’s source code in the first place, making this approach impossible.
@@ -41,13 +40,13 @@ Adapters can not only convert data into various formats but can also help object
 
 Sometimes it’s even possible to create a two-way adapter that can convert the calls in both directions.
 
-![Adapter's solution](https://refactoring.guru/images/patterns/diagrams/adapter/solution-en.png?id=5f4f1b4575236a3853f274b690bd6656)
+![Adapter's solution](#)
 
 Let’s get back to our stock market app. To solve the dilemma of incompatible formats, you can create XML-to-JSON adapters for every class of the analytics library that your code works with directly. Then you adjust your code to communicate with the library only via these adapters. When an adapter receives a call, it translates the incoming XML data into a JSON structure and passes the call to the appropriate methods of a wrapped analytics object.
 
 ## Real-World Analogy
 
-![The Adapter pattern example](https://refactoring.guru/images/patterns/content/adapter/adapter-comic-1-en.png?id=c3842e3fff878a5b93e3186606998fc6)
+![The Adapter pattern example](#)
 *A suitcase before and after a trip abroad.*
 
 When you travel from the US to Europe for the first time, you may get a surprise when trying to charge your laptop. The power plug and sockets standards are different in different countries. That’s why your US plug won’t fit a German socket. The problem can be solved by using a power plug adapter that has the American-style socket and the European-style plug.
@@ -58,8 +57,8 @@ When you travel from the US to Europe for the first time, you may get a surprise
 
 This implementation uses the object composition principle: the adapter implements the interface of one object and wraps the other one. It can be implemented in all popular programming languages.
 
-![Structure of the Adapter design pattern (the object adapter)](https://refactoring.guru/images/patterns/diagrams/adapter/structure-object-adapter.png?id=33dffbe3aece294162440c7ddd3d5d4f)
-![Structure of the Adapter design pattern (the object adapter)](https://refactoring.guru/images/patterns/diagrams/adapter/structure-object-adapter-indexed.png?id=a20b311948b361a058097e5bcdbf067a)
+![Structure of the Adapter design pattern (the object adapter)](#)
+![Structure of the Adapter design pattern (the object adapter)](#)
 
 1. The **Client** is a class that contains the existing business logic of the program.
 2. The **Client Interface** describes a protocol that other classes must follow to be able to collaborate with the client code.
@@ -71,8 +70,8 @@ This implementation uses the object composition principle: the adapter implement
 
 This implementation uses inheritance: the adapter inherits interfaces from both objects at the same time. Note that this approach can only be implemented in programming languages that support multiple inheritance, such as C++.
 
-![Adapter design pattern (class adapter)](https://refactoring.guru/images/patterns/diagrams/adapter/structure-class-adapter.png?id=e1c60240508146ed3b98ac562cc8e510)
-![Adapter design pattern (class adapter)](https://refactoring.guru/images/patterns/diagrams/adapter/structure-class-adapter-indexed.png?id=250b5c485a7dfba7c16b89a9201538fb)
+![Adapter design pattern (class adapter)](#)
+![Adapter design pattern (class adapter)](#)
 
 1. The **Class Adapter** doesn’t need to wrap any objects because it inherits behaviors from both the client and the service. The adaptation happens within the overridden methods. The resulting adapter can be used in place of an existing client class.
 
@@ -80,7 +79,7 @@ This implementation uses inheritance: the adapter inherits interfaces from both 
 
 This example of the **Adapter** pattern is based on the classic conflict between square pegs and round holes.
 
-![Structure of the Adapter pattern example](https://refactoring.guru/images/patterns/diagrams/adapter/example.png?id=9d2b6857ce256f2c669383ce4df3d0aa)
+![Structure of the Adapter pattern example](#)
 *Adapting square pegs to round holes.*
 
 The Adapter pretends to be a round peg, with a radius equal to a half of the square’s diameter (in other words, the radius of the smallest circle that can accommodate the square peg).
@@ -153,9 +152,9 @@ The Adapter pattern lets you create a middle-layer class that serves as a transl
 
 Use the pattern when you want to reuse several existing subclasses that lack some common functionality that can’t be added to the superclass.
 
-You could extend each subclass and put the missing functionality into new child classes. However, you’ll need to duplicate the code across all of these new classes, which [smells really bad](https://refactoring.guru/smells/duplicate-code).
+You could extend each subclass and put the missing functionality into new child classes. However, you’ll need to duplicate the code across all of these new classes, which smells really bad.
 
-The much more elegant solution would be to put the missing functionality into an adapter class. Then you would wrap objects with missing features inside the adapter, gaining needed features dynamically. For this to work, the target classes must have a common interface, and the adapter’s field should follow that interface. This approach looks very similar to the [Decorator](https://refactoring.guru/design-patterns/decorator) pattern.
+The much more elegant solution would be to put the missing functionality into an adapter class. Then you would wrap objects with missing features inside the adapter, gaining needed features dynamically. For this to work, the target classes must have a common interface, and the adapter’s field should follow that interface. This approach looks very similar to the [Decorator](Decorator.md) pattern.
 
 ## How to Implement
 
@@ -177,14 +176,12 @@ The much more elegant solution would be to put the missing functionality into an
 
 ## Relations with Other Patterns
 
-- [Bridge](https://refactoring.guru/design-patterns/bridge) is usually designed up-front, letting you develop parts of an application independently of each other. On the other hand, [Adapter](https://refactoring.guru/design-patterns/adapter) is commonly used with an existing app to make some otherwise-incompatible classes work together nicely.
-- [Adapter](https://refactoring.guru/design-patterns/adapter) provides a completely different interface for accessing an existing object. On the other hand, with the [Decorator](https://refactoring.guru/design-patterns/decorator) pattern the interface either stays the same or gets extended. In addition, *Decorator* supports recursive composition, which isn’t possible when you use *Adapter*.
-- With [Adapter](https://refactoring.guru/design-patterns/adapter) you access an existing object via different interface. With [Proxy](https://refactoring.guru/design-patterns/proxy), the interface stays the same. With [Decorator](https://refactoring.guru/design-patterns/decorator) you access the object via an enhanced interface.
-- [Facade](https://refactoring.guru/design-patterns/facade) defines a new interface for existing objects, whereas [Adapter](https://refactoring.guru/design-patterns/adapter) tries to make the existing interface usable. *Adapter* usually wraps just one object, while *Facade* works with an entire subsystem of objects.
-- [Bridge](https://refactoring.guru/design-patterns/bridge), [State](https://refactoring.guru/design-patterns/state), [Strategy](https://refactoring.guru/design-patterns/strategy) (and to some degree [Adapter](https://refactoring.guru/design-patterns/adapter)) have very similar structures. Indeed, all of these patterns are based on composition, which is delegating work to other objects. However, they all solve different problems. A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
+- [Bridge](Bridge.md) is usually designed up-front, letting you develop parts of an application independently of each other. On the other hand, [Adapter](#) is commonly used with an existing app to make some otherwise-incompatible classes work together nicely.
+- [Adapter](#) provides a completely different interface for accessing an existing object. On the other hand, with the [Decorator](Decorator.md) pattern the interface either stays the same or gets extended. In addition, *Decorator* supports recursive composition, which isn’t possible when you use *Adapter*.
+- With [Adapter](#) you access an existing object via different interface. With [Proxy](Proxy.md), the interface stays the same. With [Decorator](Decorator.md) you access the object via an enhanced interface.
+- [Facade](Facade.md) defines a new interface for existing objects, whereas [Adapter](#) tries to make the existing interface usable. *Adapter* usually wraps just one object, while *Facade* works with an entire subsystem of objects.
+- [Bridge](Bridge.md), [State](State.md), [Strategy](Strategy.md) (and to some degree [Adapter](#)) have very similar structures. Indeed, all of these patterns are based on composition, which is delegating work to other objects. However, they all solve different problems. A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
 
 ## Code Examples
-
-[![Adapter in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/adapter/csharp/example) [![Adapter in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/adapter/cpp/example) [![Adapter in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/adapter/go/example) [![Adapter in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/adapter/java/example) [![Adapter in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/adapter/php/example) [![Adapter in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/adapter/python/example) [![Adapter in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/adapter/ruby/example) [![Adapter in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/adapter/rust/example) [![Adapter in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/adapter/swift/example) [![Adapter in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/adapter/typescript/example)
 
 Internal examples for this pattern: [C++ example](Adapter/C++/Example.md)

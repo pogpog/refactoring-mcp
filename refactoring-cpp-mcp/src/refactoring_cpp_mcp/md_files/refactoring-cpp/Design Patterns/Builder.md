@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, creational]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/builder
 ---
 
 # Builder
@@ -10,13 +9,13 @@ source: https://refactoring.guru/design-patterns/builder
 
 **Builder** is a creational design pattern that lets you construct complex objects step by step. The pattern allows you to produce different types and representations of an object using the same construction code.
 
-![Builder design pattern](https://refactoring.guru/images/patterns/content/builder/builder-en.png?id=617612423ea3752477dc90929115b3ee)
+![Builder design pattern](#)
 
 ## Problem
 
 Imagine a complex object that requires laborious, step-by-step initialization of many fields and nested objects. Such initialization code is usually buried inside a monstrous constructor with lots of parameters. Or even worse: scattered all over the client code.
 
-![Lots of subclasses create another problem](https://refactoring.guru/images/patterns/diagrams/builder/problem1.png?id=11e715c5c97811f848c48e0f399bb05e)
+![Lots of subclasses create another problem](#)
 *You might make the program too complex by creating a subclass for every possible configuration of an object.*
 
 For example, let’s think about how to create a `House` object. To build a simple house, you need to construct four walls and a floor, install a door, fit a pair of windows, and build a roof. But what if you want a bigger, brighter house, with a backyard and other goodies (like a heating system, plumbing, and electrical wiring)?
@@ -25,16 +24,16 @@ The simplest solution is to extend the base `House` class and create a set of su
 
 There’s another approach that doesn’t involve breeding subclasses. You can create a giant constructor right in the base `House` class with all possible parameters that control the house object. While this approach indeed eliminates the need for subclasses, it creates another problem.
 
-![The telescoping constructor](https://refactoring.guru/images/patterns/diagrams/builder/problem2.png?id=2e91039b6c7d2d2df6ee519983a3b036)
+![The telescoping constructor](#)
 *The constructor with lots of parameters has its downside: not all the parameters are needed at all times.*
 
-In most cases most of the parameters will be unused, making [the constructor calls pretty ugly](https://refactoring.guru/smells/long-parameter-list). For instance, only a fraction of houses have swimming pools, so the parameters related to swimming pools will be useless nine times out of ten.
+In most cases most of the parameters will be unused, making the constructor calls pretty ugly. For instance, only a fraction of houses have swimming pools, so the parameters related to swimming pools will be useless nine times out of ten.
 
 ## Solution
 
 The Builder pattern suggests that you extract the object construction code out of its own class and move it to separate objects called *builders*.
 
-![Applying the Builder pattern](https://refactoring.guru/images/patterns/diagrams/builder/solution1.png?id=8ce82137f8935998de802cae59e00e11)
+![Applying the Builder pattern](#)
 *The Builder pattern lets you construct complex objects step by step. The Builder doesn’t allow other objects to access the product while it’s being built.*
 
 The pattern organizes object construction into a set of steps (`buildWalls`, `buildDoor`, etc.). To create an object, you execute a series of these steps on a builder object. The important part is that you don’t need to call all of the steps. You can call only those steps that are necessary for producing a particular configuration of an object.
@@ -43,7 +42,7 @@ Some of the construction steps might require different implementation when you n
 
 In this case, you can create several different builder classes that implement the same set of building steps, but in a different manner. Then you can use these builders in the construction process (i.e., an ordered set of calls to the building steps) to produce different kinds of objects.
 
-![](https://refactoring.guru/images/patterns/content/builder/builder-comic-1-en.png?id=605a699e1cb1241162db0530c7c1af4c)
+![](#)
 *Different builders execute the same task in various ways.*
 
 For example, imagine a builder that builds everything from wood and glass, a second one that builds everything with stone and iron and a third one that uses gold and diamonds. By calling the same set of steps, you get a regular house from the first builder, a small castle from the second and a palace from the third. However, this would only work if the client code that calls the building steps is able to interact with builders using a common interface.
@@ -52,7 +51,7 @@ For example, imagine a builder that builds everything from wood and glass, a sec
 
 You can go further and extract a series of calls to the builder steps you use to construct a product into a separate class called *director*. The director class defines the order in which to execute the building steps, while the builder provides the implementation for those steps.
 
-![](https://refactoring.guru/images/patterns/content/builder/builder-comic-2-en.png?id=e19ff53e1494c06178476e2b8c068ec8)
+![](#)
 *The director knows which building steps to execute to get a working product.*
 
 Having a director class in your program isn’t strictly necessary. You can always call the building steps in a specific order directly from the client code. However, the director class might be a good place to put various construction routines so you can reuse them across your program.
@@ -61,8 +60,8 @@ In addition, the director class completely hides the details of product construc
 
 ## Structure
 
-![Structure of the Builder design pattern](https://refactoring.guru/images/patterns/diagrams/builder/structure.png?id=fe9e23559923ea0657aa5fe75efef333)
-![Structure of the Builder design pattern](https://refactoring.guru/images/patterns/diagrams/builder/structure-indexed.png?id=44b3d763ce91dbada5d8394ef777437f)
+![Structure of the Builder design pattern](#)
+![Structure of the Builder design pattern](#)
 
 1. The **Builder** interface declares product construction steps that are common to all types of builders.
 2. **Concrete Builders** provide different implementations of the construction steps. Concrete builders may produce products that don’t follow the common interface.
@@ -74,7 +73,7 @@ In addition, the director class completely hides the details of product construc
 
 This example of the **Builder** pattern illustrates how you can reuse the same object construction code when building different types of products, such as cars, and create the corresponding manuals for them.
 
-![The structure of the Builder pattern example](https://refactoring.guru/images/patterns/diagrams/builder/example-en.png?id=8386bdde073f993b5dfc4727697cf2fe)
+![The structure of the Builder pattern example](#)
 *The example of step-by-step construction of cars and the user guides that fit those car models.*
 
 A car is a complex object that can be constructed in a hundred different ways. Instead of bloating the `Car` class with a huge constructor, we extracted the car assembly code into a separate car builder class. This class has a set of methods for configuring various parts of a car.
@@ -251,7 +250,7 @@ The Builder pattern can be applied when construction of various representations 
 
 The base builder interface defines all possible construction steps, and concrete builders implement these steps to construct particular representations of the product. Meanwhile, the director class guides the order of construction.
 
-Use the Builder to construct [Composite](https://refactoring.guru/design-patterns/composite) trees or other complex objects.
+Use the Builder to construct [Composite](Composite.md) trees or other complex objects.
 
 The Builder pattern lets you construct products step-by-step. You could defer execution of some steps without breaking the final product. You can even call steps recursively, which comes in handy when you need to build an object tree.
 
@@ -277,14 +276,12 @@ A builder doesn’t expose the unfinished product while running construction ste
 
 ## Relations with Other Patterns
 
-- Many designs start by using [Factory Method](https://refactoring.guru/design-patterns/factory-method) (less complicated and more customizable via subclasses) and evolve toward [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory), [Prototype](https://refactoring.guru/design-patterns/prototype), or [Builder](https://refactoring.guru/design-patterns/builder) (more flexible, but more complicated).
-- [Builder](https://refactoring.guru/design-patterns/builder) focuses on constructing complex objects step by step. [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) specializes in creating families of related objects. *Abstract Factory* returns the product immediately, whereas *Builder* lets you run some additional construction steps before fetching the product.
-- You can use [Builder](https://refactoring.guru/design-patterns/builder) when creating complex [Composite](https://refactoring.guru/design-patterns/composite) trees because you can program its construction steps to work recursively.
-- You can combine [Builder](https://refactoring.guru/design-patterns/builder) with [Bridge](https://refactoring.guru/design-patterns/bridge): the director class plays the role of the abstraction, while different builders act as implementations.
-- [Abstract Factories](https://refactoring.guru/design-patterns/abstract-factory), [Builders](https://refactoring.guru/design-patterns/builder) and [Prototypes](https://refactoring.guru/design-patterns/prototype) can all be implemented as [Singletons](https://refactoring.guru/design-patterns/singleton).
+- Many designs start by using [Factory Method](Factory%20Method.md) (less complicated and more customizable via subclasses) and evolve toward [Abstract Factory](Abstract%20Factory.md), [Prototype](Prototype.md), or [Builder](#) (more flexible, but more complicated).
+- [Builder](#) focuses on constructing complex objects step by step. [Abstract Factory](Abstract%20Factory.md) specializes in creating families of related objects. *Abstract Factory* returns the product immediately, whereas *Builder* lets you run some additional construction steps before fetching the product.
+- You can use [Builder](#) when creating complex [Composite](Composite.md) trees because you can program its construction steps to work recursively.
+- You can combine [Builder](#) with [Bridge](Bridge.md): the director class plays the role of the abstraction, while different builders act as implementations.
+- [Abstract Factories](Abstract%20Factory.md), [Builders](#) and [Prototypes](Prototype.md) can all be implemented as [Singletons](Singleton.md).
 
 ## Code Examples
-
-[![Builder in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/builder/csharp/example) [![Builder in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/builder/cpp/example) [![Builder in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/builder/go/example) [![Builder in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/builder/java/example) [![Builder in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/builder/php/example) [![Builder in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/builder/python/example) [![Builder in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/builder/ruby/example) [![Builder in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/builder/rust/example) [![Builder in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/builder/swift/example) [![Builder in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/builder/typescript/example)
 
 Internal examples for this pattern: [C++ example](Builder/C++/Example.md)

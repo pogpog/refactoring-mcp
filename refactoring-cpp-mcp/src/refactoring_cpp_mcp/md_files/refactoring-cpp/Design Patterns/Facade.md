@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, structural]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/facade
 ---
 
 # Facade
@@ -10,7 +9,7 @@ source: https://refactoring.guru/design-patterns/facade
 
 **Facade** is a structural design pattern that provides a simplified interface to a library, a framework, or any other complex set of classes.
 
-![Facade design pattern](https://refactoring.guru/images/patterns/content/facade/facade.png?id=1f4be17305b6316fbd548edf1937ac3b)
+![Facade design pattern](#)
 
 ## Problem
 
@@ -28,15 +27,15 @@ For instance, an app that uploads short funny videos with cats to social media c
 
 ## Real-World Analogy
 
-![An example of taking a phone order](https://refactoring.guru/images/patterns/diagrams/facade/live-example-en.png?id=461900f9fbacdd0ce981dcd24e121078)
+![An example of taking a phone order](#)
 *Placing orders by phone.*
 
 When you call a shop to place a phone order, an operator is your facade to all services and departments of the shop. The operator provides you with a simple voice interface to the ordering system, payment gateways, and various delivery services.
 
 ## Structure
 
-![Structure of the Facade design pattern](https://refactoring.guru/images/patterns/diagrams/facade/structure.png?id=258401362234ac77a2aaf1cde62339e7)
-![Structure of the Facade design pattern](https://refactoring.guru/images/patterns/diagrams/facade/structure-indexed.png?id=2da06d6b850701ea15cf72f9d2642fb8)
+![Structure of the Facade design pattern](#)
+![Structure of the Facade design pattern](#)
 
 1. The **Facade** provides convenient access to a particular part of the subsystem’s functionality. It knows where to direct the client’s request and how to operate all the moving parts.
 2. An **Additional Facade** class can be created to prevent polluting a single facade with unrelated features that might make it yet another complex structure. Additional facades can be used by both clients and other facades.
@@ -48,7 +47,7 @@ When you call a shop to place a phone order, an operator is your facade to all s
 
 In this example, the **Facade** pattern simplifies interaction with a complex video conversion framework.
 
-![The structure of the Facade pattern example](https://refactoring.guru/images/patterns/diagrams/facade/example.png?id=2249d134e3ff83819dfc19032f02eced)
+![The structure of the Facade pattern example](#)
 *An example of isolating multiple dependencies within a single facade class.*
 
 Instead of making your code work with dozens of the framework classes directly, you create a facade class which encapsulates that functionality and hides it from the rest of the code. This structure also helps you to minimize the effort of upgrading to future versions of the framework or replacing it with another one. The only thing you’d need to change in your app would be the implementation of the facade’s methods.
@@ -113,34 +112,32 @@ Use the Facade when you want to structure a subsystem into layers.
 
 Create facades to define entry points to each level of a subsystem. You can reduce coupling between multiple subsystems by requiring them to communicate only through facades.
 
-For example, let’s return to our video conversion framework. It can be broken down into two layers: video- and audio-related. For each layer, you can create a facade and then make the classes of each layer communicate with each other via those facades. This approach looks very similar to the [Mediator](https://refactoring.guru/design-patterns/mediator) pattern.
+For example, let’s return to our video conversion framework. It can be broken down into two layers: video- and audio-related. For each layer, you can create a facade and then make the classes of each layer communicate with each other via those facades. This approach looks very similar to the [Mediator](Mediator.md) pattern.
 
 ## How to Implement
 
 1. Check whether it’s possible to provide a simpler interface than what an existing subsystem already provides. You’re on the right track if this interface makes the client code independent from many of the subsystem’s classes.
 2. Declare and implement this interface in a new facade class. The facade should redirect the calls from the client code to appropriate objects of the subsystem. The facade should be responsible for initializing the subsystem and managing its further life cycle unless the client code already does this.
 3. To get the full benefit from the pattern, make all the client code communicate with the subsystem only via the facade. Now the client code is protected from any changes in the subsystem code. For example, when a subsystem gets upgraded to a new version, you will only need to modify the code in the facade.
-4. If the facade becomes [too big](https://refactoring.guru/smells/large-class), consider extracting part of its behavior to a new, refined facade class.
+4. If the facade becomes too big, consider extracting part of its behavior to a new, refined facade class.
 
 ## Pros and Cons
 
 - You can isolate your code from the complexity of a subsystem.
 
-- A facade can become [a god object](https://refactoring.guru/antipatterns/god-object) coupled to all classes of an app.
+- A facade can become a god object coupled to all classes of an app.
 
 ## Relations with Other Patterns
 
-- [Facade](https://refactoring.guru/design-patterns/facade) defines a new interface for existing objects, whereas [Adapter](https://refactoring.guru/design-patterns/adapter) tries to make the existing interface usable. *Adapter* usually wraps just one object, while *Facade* works with an entire subsystem of objects.
-- [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) can serve as an alternative to [Facade](https://refactoring.guru/design-patterns/facade) when you only want to hide the way the subsystem objects are created from the client code.
-- [Flyweight](https://refactoring.guru/design-patterns/flyweight) shows how to make lots of little objects, whereas [Facade](https://refactoring.guru/design-patterns/facade) shows how to make a single object that represents an entire subsystem.
-- [Facade](https://refactoring.guru/design-patterns/facade) and [Mediator](https://refactoring.guru/design-patterns/mediator) have similar jobs: they try to organize collaboration between lots of tightly coupled classes.
+- [Facade](#) defines a new interface for existing objects, whereas [Adapter](Adapter.md) tries to make the existing interface usable. *Adapter* usually wraps just one object, while *Facade* works with an entire subsystem of objects.
+- [Abstract Factory](Abstract%20Factory.md) can serve as an alternative to [Facade](#) when you only want to hide the way the subsystem objects are created from the client code.
+- [Flyweight](Flyweight.md) shows how to make lots of little objects, whereas [Facade](#) shows how to make a single object that represents an entire subsystem.
+- [Facade](#) and [Mediator](Mediator.md) have similar jobs: they try to organize collaboration between lots of tightly coupled classes.
   - *Facade* defines a simplified interface to a subsystem of objects, but it doesn’t introduce any new functionality. The subsystem itself is unaware of the facade. Objects within the subsystem can communicate directly.
   - *Mediator* centralizes communication between components of the system. The components only know about the mediator object and don’t communicate directly.
-- A [Facade](https://refactoring.guru/design-patterns/facade) class can often be transformed into a [Singleton](https://refactoring.guru/design-patterns/singleton) since a single facade object is sufficient in most cases.
-- [Facade](https://refactoring.guru/design-patterns/facade) is similar to [Proxy](https://refactoring.guru/design-patterns/proxy) in that both buffer a complex entity and initialize it on its own. Unlike *Facade*, *Proxy* has the same interface as its service object, which makes them interchangeable.
+- A [Facade](#) class can often be transformed into a [Singleton](Singleton.md) since a single facade object is sufficient in most cases.
+- [Facade](#) is similar to [Proxy](Proxy.md) in that both buffer a complex entity and initialize it on its own. Unlike *Facade*, *Proxy* has the same interface as its service object, which makes them interchangeable.
 
 ## Code Examples
-
-[![Facade in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/facade/csharp/example) [![Facade in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/facade/cpp/example) [![Facade in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/facade/go/example) [![Facade in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/facade/java/example) [![Facade in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/facade/php/example) [![Facade in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/facade/python/example) [![Facade in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/facade/ruby/example) [![Facade in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/facade/rust/example) [![Facade in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/facade/swift/example) [![Facade in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/facade/typescript/example)
 
 Internal examples for this pattern: [C++ example](Facade/C++/Example.md)
