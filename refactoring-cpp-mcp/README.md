@@ -2,6 +2,8 @@
 
 An MCP server that gives AI agents searchable access to a design-pattern knowledge base with C++ examples — all 22 classic patterns (creational, structural, behavioral), each with the full pattern article and an annotated usage example. The knowledge base (49 pages) ships inside the package, so you don't need to clone anything to use it.
 
+For code smells and refactoring techniques (language-agnostic), register the companion [refactoring-core-mcp](../refactoring-core-mcp) server.
+
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/) (for `uvx`) or [pipx](https://pipx.pypa.io/)
