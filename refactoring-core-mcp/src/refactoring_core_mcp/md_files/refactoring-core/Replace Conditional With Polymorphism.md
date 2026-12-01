@@ -1,7 +1,6 @@
 ---
-tags: []
+tags: [refactoring]
 date_created: 2026-05-20
-status: seed
 ---
 
 # Replace Conditional with Polymorphism
@@ -252,7 +251,7 @@ let speed = bird.getSpeed();
 - [[Replace Type Code With State Strategy]]
 - [[Decompose Conditional]]
 - [[Switch Statements]]
-- [[Strategy]]
-- [[State]]
+- Strategy
+- State
 - [[Simplifying Conditional Expressions]]
 

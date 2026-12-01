@@ -1,7 +1,6 @@
 ---
-tags: []
+tags: [refactoring]
 date_created: 2026-05-20
-status: seed
 ---
 
 # Refactoring
@@ -27,5 +26,5 @@ status: seed
 - [[Refactoring/When|When to Refactor]]
 - [[Refactoring/Smells|Code Smells]]
 - [[Refactoring/Techniques|Techniques]]
-- [[Design Patterns]]
+- Design Patterns
 

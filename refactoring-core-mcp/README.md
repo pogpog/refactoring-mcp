@@ -1,6 +1,6 @@
 # refactoring-core-mcp
 
-An MCP server that gives AI agents searchable access to a language-agnostic refactoring knowledge base: 21 code smells (with their categories) and 66 refactoring techniques, plus supporting essays on the refactoring process. It pairs with the language servers in this repository (`refactoring-python-mcp`, `refactoring-ts-mcp`, …), which carry the design patterns with per-language examples. The knowledge base (87 pages) ships inside the package, so you don't need to clone anything to use it.
+An MCP server that gives AI agents searchable access to a language-agnostic refactoring knowledge base: 23 code smells (with their categories) and 66 refactoring techniques, plus supporting essays on the refactoring process. It pairs with the language servers in this repository (`refactoring-python-mcp`, `refactoring-ts-mcp`, …), which carry the design patterns with per-language examples. The knowledge base (87 pages) ships inside the package, so you don't need to clone anything to use it.
 
 ## Requirements
 
@@ -88,7 +88,7 @@ You don't need to delete the index after an update. It is rebuilt automatically 
 | `get_refactoring_page(name)` | Full content of a page by name, e.g. `"Extract Method"`, `"Long Method"`, `"Bloaters"`. |
 | `list_refactoring_catalog(category)` | List all pages, optionally filtered by category. |
 
-The bundled knowledge base has one category, `Refactoring` (87 pages): the code smells and their categories, the refactoring techniques, and supporting essays. The category filter matches part of a name and ignores case, so `"refactor"` works; `"all"` (the default) lists every page.
+The bundled knowledge base has two categories: `Refactoring` (86 pages: the refactoring techniques and supporting essays) and `Smells` (23 pages: the code smells and their categories). The category filter matches part of a name and ignores case, so `"refactor"` works; `"all"` (the default) lists every page.
 
 Register this server alongside a language server (`refactoring-ts-mcp`, `refactoring-python-mcp`, …) for design patterns with examples in a specific language.
 
@@ -120,7 +120,7 @@ In a custom vault, each page's category is its first folder. If all the pages si
 
 ## How it works
 
-1. Each markdown file is split into chunks at its `##` headings: 87 pages become 178 chunks.
+1. Each markdown file is split into chunks at its `##` headings: 109 pages become 222 chunks.
 2. A BM25 index is built over the tokenized chunk text.
 3. Each chunk is embedded with [`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) via `sentence-transformers`.
 4. At query time the BM25 and cosine-similarity rankings are merged with Reciprocal Rank Fusion. Exact keyword matches (`"Extract Method"`) and semantic matches (`"my method is too long"`) therefore both work.

@@ -1,7 +1,6 @@
 ---
-tags: []
+tags: [refactoring]
 date_created: 2026-05-20
-status: seed
 ---
 
 # Change Reference to Value

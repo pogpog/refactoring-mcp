@@ -1,7 +1,6 @@
 ---
-tags: []
+tags: [refactoring]
 date_created: 2026-05-20
-status: seed
 ---
 
 # Form Template Method
@@ -24,6 +23,6 @@ status: seed
 - [[Extract Superclass]]
 - [[Pull Up Method]]
 - [[Duplicate Code]]
-- [[Template Method]]
+- Template Method
 - [[Dealing With Generalization]]
 

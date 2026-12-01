@@ -51,7 +51,8 @@ def list_refactoring_catalog(category: str = "all") -> str:
     """List all pages in the refactoring knowledge base, optionally filtered by category.
 
     Args:
-        category: Filter by category. The bundled vault has one category: "Refactoring".
+        category: Filter by category. The bundled vault has two: "Refactoring"
+            (techniques and essays) and "Smells" (code smells and their categories).
             "all" (default) lists every page.
     """
     pages = indexer.list_catalog(category)

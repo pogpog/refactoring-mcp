@@ -1,7 +1,6 @@
 ---
-tags: []
+tags: [refactoring]
 date_created: 2026-05-20
-status: seed
 ---
 
 # Replace Type Code with State/Strategy
@@ -29,7 +28,7 @@ status: seed
 - [[Replace Conditional With Polymorphism]]
 - [[Primitive Obsession]]
 - [[Switch Statements]]
-- [[State]]
-- [[Strategy]]
+- State
+- Strategy
 - [[Organizing Data]]
 

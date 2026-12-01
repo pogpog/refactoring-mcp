@@ -1,7 +1,6 @@
 ---
-tags: []
+tags: [refactoring]
 date_created: 2026-05-20
-status: seed
 ---
 
 # Replace Constructor with Factory Method
@@ -109,6 +108,6 @@ class Employee {
 - [[Extract Subclass]]
 - [[Extract Class]]
 - [[Replace Type Code With Subclasses]]
-- [[Factory Method]]
+- Factory Method
 - [[Simplifying Method Calls]]
 
