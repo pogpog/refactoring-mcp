@@ -1,6 +1,8 @@
 # refactoring-python-mcp
 
-An MCP server that gives AI agents searchable access to a refactoring knowledge base: code smells, refactoring techniques and design patterns, with Python examples. The knowledge base (165 pages) ships inside the package, so you don't need to clone anything to use it.
+An MCP server that gives AI agents searchable access to a design-pattern knowledge base with Python examples — all 22 classic patterns (creational, structural, behavioral), each with the full pattern article and an annotated usage example. The knowledge base (49 pages) ships inside the package, so you don't need to clone anything to use it.
+
+For code smells and refactoring techniques (language-agnostic), register the companion [refactoring-core-mcp](../refactoring-core-mcp) server.
 
 ## Requirements
 
@@ -83,25 +85,17 @@ You don't need to delete the index after an update. It is rebuilt automatically 
 ## Tools
 
 | Tool | Description |
-| --- | --- |
+| ---- | ----------- |
 | `search_refactoring(query, top_k)` | Hybrid BM25 + semantic search across all pages. Best for open-ended questions. `top_k` defaults to 5 (max 10). |
-| `get_refactoring_page(name)` | Full content of a page by name, e.g. `"Extract Method"`, `"Decorator"`, `"Long Method"`. |
+| `get_refactoring_page(name)` | Full content of a page by name, e.g. `"Decorator"`, `"Abstract Factory"`, `"Strategy"`. |
 | `list_refactoring_catalog(category)` | List all pages, optionally filtered by category. |
 
-The bundled knowledge base has three categories:
-
-| Category | Pages | Contents |
-| --- | --- | --- |
-| `Refactoring` | 88 | Refactoring techniques and overview pages |
-| `Design Patterns` | 54 | Creational, structural and behavioral patterns |
-| `Smells` | 23 | Code smells |
-
-The category filter matches part of a name and ignores case, so `"smell"` and `"pattern"` also work. `"all"` (the default) lists every page.
+The bundled knowledge base has one category, `Design Patterns` (49 pages), subdivided into creational, structural and behavioral patterns; each pattern has an article page and a Python example page. The category filter matches part of a name and ignores case, so `"pattern"` works; `"all"` (the default) lists every page.
 
 ## Configuration
 
 | Environment variable | Default | Purpose |
-| --- | --- | --- |
+| -------------------- | ------- | ------- |
 | `REFACTORING_PYTHON_MCP_VAULT_DIR` | bundled `md_files/` | Folder of markdown files to index, e.g. an Obsidian vault |
 | `REFACTORING_PYTHON_MCP_INDEX_DIR` | `$XDG_CACHE_HOME/refactoring-python-mcp` (`~/.cache/refactoring-python-mcp`) | Where the BM25 index and embeddings are stored |
 
@@ -126,10 +120,10 @@ In a custom vault, each page's category is its first folder. If all the pages si
 
 ## How it works
 
-1. Each markdown file is split into chunks at its `##` headings: 165 pages become 539 chunks.
+1. Each markdown file is split into chunks at its `##` headings: 49 pages become 313 chunks.
 2. A BM25 index is built over the tokenized chunk text.
 3. Each chunk is embedded with [`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) via `sentence-transformers`.
-4. At query time the BM25 and cosine-similarity rankings are merged with Reciprocal Rank Fusion. Exact keyword matches (`"Extract Method"`) and semantic matches (`"my class is too big"`) therefore both work.
+4. At query time the BM25 and cosine-similarity rankings are merged with Reciprocal Rank Fusion. Exact keyword matches (`"Strategy"`) and semantic matches (`"swap an algorithm at runtime"`) therefore both work.
 
 The index is built the first time it is needed and then loaded from disk. It lives outside the package because uvx and pipx can recreate their environments at any time.
 
@@ -151,7 +145,7 @@ Things to know:
 
 ## Project structure
 
-This server lives in the `refactoring-python-mcp/` directory of the [refactoring-mcp](https://github.com/pogpog/refactoring-mcp) repository, alongside the PHP and JavaScript versions.
+This server lives in the `refactoring-python-mcp/` directory of the [refactoring-mcp](https://github.com/pogpog/refactoring-mcp) repository, alongside `refactoring-core-mcp` and the other language servers.
 
 ```text
 refactoring-python-mcp/

@@ -1,7 +1,7 @@
 [project]
 name = "refactoring-python-mcp"
-version = "0.1.0"
-description = "MCP server exposing a searchable refactoring/design-pattern knowledge base"
+version = "0.2.0"
+description = "MCP server exposing a searchable design-pattern knowledge base with Python examples"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

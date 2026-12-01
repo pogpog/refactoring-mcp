@@ -7,12 +7,12 @@ mcp = FastMCP("refactoring-python")
 
 @mcp.tool()
 def search_refactoring(query: str, top_k: int = 5) -> str:
-    """Search the refactoring knowledge base using hybrid BM25 + semantic search.
-    Returns relevant chunks about code smells, refactoring techniques, and design patterns.
-    Use this when you need guidance on how to refactor code or identify a design pattern.
+    """Search the design-pattern knowledge base using hybrid BM25 + semantic search.
+    Returns relevant chunks about design patterns with Python examples and usage notes.
+    Use this when you need guidance on applying a design pattern in Python.
 
     Args:
-        query: Natural language query, e.g. "how to fix a long method", "decorator pattern"
+        query: Natural language query, e.g. "decorator pattern", "undo with command pattern"
         top_k: Number of results to return (default 5, max 10)
     """
     results = indexer.search(query, top_k=min(top_k, 10))
@@ -38,7 +38,7 @@ def get_refactoring_page(name: str) -> str:
     Use this when you know exactly which page you need.
 
     Args:
-        name: Page name, e.g. "Extract Method", "Decorator", "Long Method", "Large Class"
+        name: Page name, e.g. "Decorator", "Abstract Factory", "Strategy", "Catalog"
     """
     content = indexer.get_page(name)
     if content is None:
@@ -48,10 +48,11 @@ def get_refactoring_page(name: str) -> str:
 
 @mcp.tool()
 def list_refactoring_catalog(category: str = "all") -> str:
-    """List all pages in the refactoring knowledge base, optionally filtered by category.
+    """List all pages in the design-pattern knowledge base, optionally filtered by category.
 
     Args:
-        category: Filter by category. Options: "all", "Design Patterns", "Smells", "Refactoring". Default: "all"
+        category: Filter by category. The bundled vault has one category: "Design Patterns".
+            "all" (default) lists every page.
     """
     pages = indexer.list_catalog(category)
     if not pages:

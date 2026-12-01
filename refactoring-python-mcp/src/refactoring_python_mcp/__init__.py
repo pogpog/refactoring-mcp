@@ -1,3 +1,3 @@
-"""MCP server exposing a searchable refactoring / design-pattern knowledge base."""
+"""MCP server exposing a searchable design-pattern knowledge base with Python examples."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
