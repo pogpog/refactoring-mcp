@@ -9,4 +9,4 @@ date_created: 2026-11-27
 
 [Learn more about Flyweight](../../Flyweight.md)
 
-No Rust example is published on refactoring.guru for this pattern. See the live page: https://refactoring.guru/design-patterns/flyweight
+No Rust example is available for this pattern.

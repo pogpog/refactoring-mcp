@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, creational]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/abstract-factory
 ---
 
 # Abstract Factory
@@ -10,7 +9,7 @@ source: https://refactoring.guru/design-patterns/abstract-factory
 
 **Abstract Factory** is a creational design pattern that lets you produce families of related objects without specifying their concrete classes.
 
-![Abstract Factory pattern](https://refactoring.guru/images/patterns/content/abstract-factory/abstract-factory-en.png?id=d0210ee255712a245fead94a3fafabe0)
+![Abstract Factory pattern](#)
 
 ## Problem
 
@@ -19,12 +18,12 @@ Imagine that you’re creating a furniture shop simulator. Your code consists of
 1. A family of related products, say: `Chair` + `Sofa` + `CoffeeTable`.
 2. Several variants of this family. For example, products `Chair` + `Sofa` + `CoffeeTable` are available in these variants: `Modern`, `Victorian`, `ArtDeco`.
 
-![Product families and their variants.](https://refactoring.guru/images/patterns/diagrams/abstract-factory/problem-en.png?id=e38c307511e684828be898de02d6c268)
+![Product families and their variants.](#)
 *Product families and their variants.*
 
 You need a way to create individual furniture objects so that they match other objects of the same family. Customers get quite mad when they receive non-matching furniture.
 
-![](https://refactoring.guru/images/patterns/content/abstract-factory/abstract-factory-comic-1-en.png?id=f4012920c5034122eedbb0c9fec0cdb3)
+![](#)
 *A Modern-style sofa doesn’t match Victorian-style chairs.*
 
 Also, you don’t want to change existing code when adding new products or families of products to the program. Furniture vendors update their catalogs very often, and you wouldn’t want to change the core code each time it happens.
@@ -33,19 +32,19 @@ Also, you don’t want to change existing code when adding new products or famil
 
 The first thing the Abstract Factory pattern suggests is to explicitly declare interfaces for each distinct product of the product family (e.g., chair, sofa or coffee table). Then you can make all variants of products follow those interfaces. For example, all chair variants can implement the `Chair` interface; all coffee table variants can implement the `CoffeeTable` interface, and so on.
 
-![The Chairs class hierarchy](https://refactoring.guru/images/patterns/diagrams/abstract-factory/solution1.png?id=71f2018d8bb443b9cce90d57110675e3)
+![The Chairs class hierarchy](#)
 *All variants of the same object must be moved to a single class hierarchy.*
 
 The next move is to declare the *Abstract Factory*—an interface with a list of creation methods for all products that are part of the product family (for example, `createChair`, `createSofa` and `createCoffeeTable`). These methods must return **abstract** product types represented by the interfaces we extracted previously: `Chair`, `Sofa`, `CoffeeTable` and so on.
 
-![The _Factories_ class hierarchy](https://refactoring.guru/images/patterns/diagrams/abstract-factory/solution2.png?id=53975d6e4714c6f942633a879f7ac571)
+![The _Factories_ class hierarchy](#)
 *Each concrete factory corresponds to a specific product variant.*
 
 Now, how about the product variants? For each variant of a product family, we create a separate factory class based on the `AbstractFactory` interface. A factory is a class that returns products of a particular kind. For example, the `ModernFurnitureFactory` can only create `ModernChair`, `ModernSofa` and `ModernCoffeeTable` objects.
 
 The client code has to work with both factories and products via their respective abstract interfaces. This lets you change the type of a factory that you pass to the client code, as well as the product variant that the client code receives, without breaking the actual client code.
 
-![](https://refactoring.guru/images/patterns/content/abstract-factory/abstract-factory-comic-2-en.png?id=fbce1a263acfefc76074fd20fae7b8c3)
+![](#)
 *The client shouldn’t care about the concrete class of the factory it works with.*
 
 Say the client wants a factory to produce a chair. The client doesn’t have to be aware of the factory’s class, nor does it matter what kind of chair it gets. Whether it’s a Modern model or a Victorian-style chair, the client must treat all chairs in the same manner, using the abstract `Chair` interface. With this approach, the only thing that the client knows about the chair is that it implements the `sitOn` method in some way. Also, whichever variant of the chair is returned, it’ll always match the type of sofa or coffee table produced by the same factory object.
@@ -54,8 +53,8 @@ There’s one more thing left to clarify: if the client is only exposed to the a
 
 ## Structure
 
-![Abstract Factory design pattern](https://refactoring.guru/images/patterns/diagrams/abstract-factory/structure.png?id=a3112cdd98765406af94595a3c5e7762)
-![Abstract Factory design pattern](https://refactoring.guru/images/patterns/diagrams/abstract-factory/structure-indexed.png?id=6ae1c99cbd90cf58753c633624fb1a04)
+![Abstract Factory design pattern](#)
+![Abstract Factory design pattern](#)
 
 1. **Abstract Products** declare interfaces for a set of distinct but related products which make up a product family.
 2. **Concrete Products** are various implementations of abstract products, grouped by variants. Each abstract product (chair/sofa) must be implemented in all given variants (Victorian/Modern).
@@ -67,7 +66,7 @@ There’s one more thing left to clarify: if the client is only exposed to the a
 
 This example illustrates how the **Abstract Factory** pattern can be used for creating cross-platform UI elements without coupling the client code to concrete UI classes, while keeping all created elements consistent with a selected operating system.
 
-![The class diagram for the Abstract Factory pattern example](https://refactoring.guru/images/patterns/diagrams/abstract-factory/example.png?id=5928a61d18bf00b047463471c599100a)
+![The class diagram for the Abstract Factory pattern example](#)
 *The cross-platform UI classes example.*
 
 The same UI elements in a cross-platform application are expected to behave similarly, but look a little bit different under different operating systems. Moreover, it’s your job to make sure that the UI elements match the style of the current operating system. You wouldn’t want your program to render macOS controls when it’s executed in Windows.
@@ -181,7 +180,7 @@ Use the Abstract Factory when your code needs to work with various families of r
 
 The Abstract Factory provides you with an interface for creating objects from each class of the product family. As long as your code creates objects via this interface, you don’t have to worry about creating the wrong variant of a product which doesn’t match the products already created by your app.
 
-Consider implementing the Abstract Factory when you have a class with a set of [Factory Methods](https://refactoring.guru/design-patterns/factory-method) that blur its primary responsibility.
+Consider implementing the Abstract Factory when you have a class with a set of [Factory Methods](Factory%20Method.md) that blur its primary responsibility.
 
 In a well-designed program *each class is responsible only for one thing*. When a class deals with multiple product types, it may be worth extracting its factory methods into a stand-alone factory class or a full-blown Abstract Factory implementation.
 
@@ -205,19 +204,17 @@ In a well-designed program *each class is responsible only for one thing*. When 
 
 ## Relations with Other Patterns
 
-- Many designs start by using [Factory Method](https://refactoring.guru/design-patterns/factory-method) (less complicated and more customizable via subclasses) and evolve toward [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory), [Prototype](https://refactoring.guru/design-patterns/prototype), or [Builder](https://refactoring.guru/design-patterns/builder) (more flexible, but more complicated).
-- [Builder](https://refactoring.guru/design-patterns/builder) focuses on constructing complex objects step by step. [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) specializes in creating families of related objects. *Abstract Factory* returns the product immediately, whereas *Builder* lets you run some additional construction steps before fetching the product.
-- [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) classes are often based on a set of [Factory Methods](https://refactoring.guru/design-patterns/factory-method), but you can also use [Prototype](https://refactoring.guru/design-patterns/prototype) to compose the methods on these classes.
-- [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) can serve as an alternative to [Facade](https://refactoring.guru/design-patterns/facade) when you only want to hide the way the subsystem objects are created from the client code.
-- You can use [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) along with [Bridge](https://refactoring.guru/design-patterns/bridge). This pairing is useful when some abstractions defined by *Bridge* can only work with specific implementations. In this case, *Abstract Factory* can encapsulate these relations and hide the complexity from the client code.
-- [Abstract Factories](https://refactoring.guru/design-patterns/abstract-factory), [Builders](https://refactoring.guru/design-patterns/builder) and [Prototypes](https://refactoring.guru/design-patterns/prototype) can all be implemented as [Singletons](https://refactoring.guru/design-patterns/singleton).
-
-## Code Examples
-
-[![Abstract Factory in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/abstract-factory/csharp/example) [![Abstract Factory in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/abstract-factory/cpp/example) [![Abstract Factory in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/abstract-factory/go/example) [![Abstract Factory in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/abstract-factory/java/example) [![Abstract Factory in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/abstract-factory/php/example) [![Abstract Factory in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/abstract-factory/python/example) [![Abstract Factory in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/abstract-factory/ruby/example) [![Abstract Factory in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/abstract-factory/rust/example) [![Abstract Factory in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/abstract-factory/swift/example) [![Abstract Factory in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/abstract-factory/typescript/example)
+- Many designs start by using [Factory Method](Factory%20Method.md) (less complicated and more customizable via subclasses) and evolve toward [Abstract Factory](#), [Prototype](Prototype.md), or [Builder](Builder.md) (more flexible, but more complicated).
+- [Builder](Builder.md) focuses on constructing complex objects step by step. [Abstract Factory](#) specializes in creating families of related objects. *Abstract Factory* returns the product immediately, whereas *Builder* lets you run some additional construction steps before fetching the product.
+- [Abstract Factory](#) classes are often based on a set of [Factory Methods](Factory%20Method.md), but you can also use [Prototype](Prototype.md) to compose the methods on these classes.
+- [Abstract Factory](#) can serve as an alternative to [Facade](Facade.md) when you only want to hide the way the subsystem objects are created from the client code.
+- You can use [Abstract Factory](#) along with [Bridge](Bridge.md). This pairing is useful when some abstractions defined by *Bridge* can only work with specific implementations. In this case, *Abstract Factory* can encapsulate these relations and hide the complexity from the client code.
+- [Abstract Factories](#), [Builders](Builder.md) and [Prototypes](Prototype.md) can all be implemented as [Singletons](Singleton.md).
 
 ## Extra Content
 
-- Read our [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison) to learn more about the differences between various factory patterns and concepts.
+- Read our Factory Comparison to learn more about the differences between various factory patterns and concepts.
+
+## Code Examples
 
 Internal examples for this pattern: [Rust example](Abstract%20Factory/Rust/Example.md)

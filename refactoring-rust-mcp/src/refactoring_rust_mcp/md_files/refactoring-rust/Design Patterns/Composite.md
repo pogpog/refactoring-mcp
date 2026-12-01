@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, structural]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/composite
 ---
 
 # Composite
@@ -14,7 +13,7 @@ Object Tree
 
 **Composite** is a structural design pattern that lets you compose objects into tree structures and then work with these structures as if they were individual objects.
 
-![Composite design pattern](https://refactoring.guru/images/patterns/content/composite/composite.png?id=73bcf0d94db360b636cd745f710d19db)
+![Composite design pattern](#)
 
 ## Problem
 
@@ -24,7 +23,7 @@ For example, imagine that you have two types of objects: `Products` and `Boxes`.
 
 Say you decide to create an ordering system that uses these classes. Orders could contain simple products without any wrapping, as well as boxes stuffed with products...and other boxes. How would you determine the total price of such an order?
 
-![Structure of a complex order](https://refactoring.guru/images/patterns/diagrams/composite/problem-en.png?id=3320d7ddc5bdc3e43752bb4393710794)
+![Structure of a complex order](#)
 *An order might comprise various products, packaged in boxes, which are packaged in bigger boxes and so on. The whole structure looks like an upside down tree.*
 
 You could try the direct approach: unwrap all the boxes, go over all the products and then calculate the total. That would be doable in the real world; but in a program, it’s not as simple as running a loop. You have to know the classes of `Products` and `Boxes` you’re going through, the nesting level of the boxes and other nasty details beforehand. All of this makes the direct approach either too awkward or even impossible.
@@ -35,22 +34,22 @@ The Composite pattern suggests that you work with `Products` and `Boxes` through
 
 How would this method work? For a product, it’d simply return the product’s price. For a box, it’d go over each item the box contains, ask its price and then return a total for this box. If one of these items were a smaller box, that box would also start going over its contents and so on, until the prices of all inner components were calculated. A box could even add some extra cost to the final price, such as packaging cost.
 
-![Solution suggested by the Composite pattern](https://refactoring.guru/images/patterns/content/composite/composite-comic-1-en.png?id=5510969e5584e7c0cb65d533901bb8f6)
+![Solution suggested by the Composite pattern](#)
 *The Composite pattern lets you run a behavior recursively over all components of an object tree.*
 
 The greatest benefit of this approach is that you don’t need to care about the concrete classes of objects that compose the tree. You don’t need to know whether an object is a simple product or a sophisticated box. You can treat them all the same via the common interface. When you call a method, the objects themselves pass the request down the tree.
 
 ## Real-World Analogy
 
-![An example of a military structure](https://refactoring.guru/images/patterns/diagrams/composite/live-example.png?id=548a7cec45b493af66e8bfe524a137d3)
+![An example of a military structure](#)
 *An example of a military structure.*
 
 Armies of most countries are structured as hierarchies. An army consists of several divisions; a division is a set of brigades, and a brigade consists of platoons, which can be broken down into squads. Finally, a squad is a small group of real soldiers. Orders are given at the top of the hierarchy and passed down onto each level until every soldier knows what needs to be done.
 
 ## Structure
 
-![Structure of the Composite design pattern](https://refactoring.guru/images/patterns/diagrams/composite/structure-en.png?id=b7f114558b594dfb220d225398b2b744)
-![Structure of the Composite design pattern](https://refactoring.guru/images/patterns/diagrams/composite/structure-en-indexed.png?id=9fbce571969f4bc9bb57ee4a7d786852)
+![Structure of the Composite design pattern](#)
+![Structure of the Composite design pattern](#)
 
 1. The **Component** interface describes operations that are common to both simple and complex elements of the tree.
 2. The **Leaf** is a basic element of a tree that doesn’t have sub-elements.
@@ -63,7 +62,7 @@ Armies of most countries are structured as hierarchies. An army consists of seve
 
 In this example, the **Composite** pattern lets you implement stacking of geometric shapes in a graphical editor.
 
-![Structure of the Composite example](https://refactoring.guru/images/patterns/diagrams/composite/example.png?id=98ba81d07c979038dd2ebf3c83a2e19f)
+![Structure of the Composite example](#)
 *The geometric shapes editor example.*
 
 The `CompoundGraphic` class is a container that can comprise any number of sub-shapes, including other compound shapes. A compound shape has the same methods as a simple shape. However, instead of doing something on its own, a compound shape passes the request recursively to all its children and “sums up” the result.
@@ -186,18 +185,16 @@ All elements defined by the Composite pattern share a common interface. Using th
 
 ## Relations with Other Patterns
 
-- You can use [Builder](https://refactoring.guru/design-patterns/builder) when creating complex [Composite](https://refactoring.guru/design-patterns/composite) trees because you can program its construction steps to work recursively.
-- [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility) is often used in conjunction with [Composite](https://refactoring.guru/design-patterns/composite). In this case, when a leaf component gets a request, it may pass it through the chain of all of the parent components down to the root of the object tree.
-- You can use [Iterators](https://refactoring.guru/design-patterns/iterator) to traverse [Composite](https://refactoring.guru/design-patterns/composite) trees.
-- You can use [Visitor](https://refactoring.guru/design-patterns/visitor) to execute an operation over an entire [Composite](https://refactoring.guru/design-patterns/composite) tree.
-- You can implement shared leaf nodes of the [Composite](https://refactoring.guru/design-patterns/composite) tree as [Flyweights](https://refactoring.guru/design-patterns/flyweight) to save some RAM.
-- [Composite](https://refactoring.guru/design-patterns/composite) and [Decorator](https://refactoring.guru/design-patterns/decorator) have similar structure diagrams since both rely on recursive composition to organize an open-ended number of objects.
+- You can use [Builder](Builder.md) when creating complex [Composite](#) trees because you can program its construction steps to work recursively.
+- [Chain of Responsibility](Chain%20of%20Responsibility.md) is often used in conjunction with [Composite](#). In this case, when a leaf component gets a request, it may pass it through the chain of all of the parent components down to the root of the object tree.
+- You can use [Iterators](Iterator.md) to traverse [Composite](#) trees.
+- You can use [Visitor](Visitor.md) to execute an operation over an entire [Composite](#) tree.
+- You can implement shared leaf nodes of the [Composite](#) tree as [Flyweights](Flyweight.md) to save some RAM.
+- [Composite](#) and [Decorator](Decorator.md) have similar structure diagrams since both rely on recursive composition to organize an open-ended number of objects.
   A *Decorator* is like a *Composite* but only has one child component. There’s another significant difference: *Decorator* adds additional responsibilities to the wrapped object, while *Composite* just “sums up” its children’s results.
   However, the patterns can also cooperate: you can use *Decorator* to extend the behavior of a specific object in the *Composite* tree.
-- Designs that make heavy use of [Composite](https://refactoring.guru/design-patterns/composite) and [Decorator](https://refactoring.guru/design-patterns/decorator) can often benefit from using [Prototype](https://refactoring.guru/design-patterns/prototype). Applying the pattern lets you clone complex structures instead of re-constructing them from scratch.
+- Designs that make heavy use of [Composite](#) and [Decorator](Decorator.md) can often benefit from using [Prototype](Prototype.md). Applying the pattern lets you clone complex structures instead of re-constructing them from scratch.
 
 ## Code Examples
-
-[![Composite in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/composite/csharp/example) [![Composite in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/composite/cpp/example) [![Composite in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/composite/go/example) [![Composite in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/composite/java/example) [![Composite in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/composite/php/example) [![Composite in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/composite/python/example) [![Composite in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/composite/ruby/example) [![Composite in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/composite/rust/example) [![Composite in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/composite/swift/example) [![Composite in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/composite/typescript/example)
 
 Internal examples for this pattern: [Rust example](Composite/Rust/Example.md)

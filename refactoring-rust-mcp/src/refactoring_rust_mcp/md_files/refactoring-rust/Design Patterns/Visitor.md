@@ -1,7 +1,6 @@
 ---
 tags: [design-patterns, behavioral]
 date_created: 2026-11-27
-source: https://refactoring.guru/design-patterns/visitor
 ---
 
 # Visitor
@@ -10,20 +9,20 @@ source: https://refactoring.guru/design-patterns/visitor
 
 **Visitor** is a behavioral design pattern that lets you separate algorithms from the objects on which they operate.
 
-![Visitor Design Pattern](https://refactoring.guru/images/patterns/content/visitor/visitor.png?id=f36d100188340db7a18854ef7916f972)
+![Visitor Design Pattern](#)
 
 ## Problem
 
 Imagine that your team develops an app which works with geographic information structured as one colossal graph. Each node of the graph may represent a complex entity such as a city, but also more granular things like industries, sightseeing areas, etc. The nodes are connected with others if there’s a road between the real objects that they represent. Under the hood, each node type is represented by its own class, while each specific node is an object.
 
-![Exporting the graph into XML](https://refactoring.guru/images/patterns/diagrams/visitor/problem1.png?id=e7076532da1e936f3519c63270da8454)
+![Exporting the graph into XML](#)
 *Exporting the graph into XML.*
 
 At some point, you got a task to implement exporting the graph into XML format. At first, the job seemed pretty straightforward. You planned to add an export method to each node class and then leverage recursion to go over each node of the graph, executing the export method. The solution was simple and elegant: thanks to polymorphism, you weren’t coupling the code which called the export method to concrete classes of nodes.
 
 Unfortunately, the system architect refused to allow you to alter existing node classes. He said that the code was already in production and he didn’t want to risk breaking it because of a potential bug in your changes.
 
-![The XML export method had to be added into all node classes](https://refactoring.guru/images/patterns/diagrams/visitor/problem2-en.png?id=f53c592d755890f5d027d7950b9967fc)
+![The XML export method had to be added into all node classes](#)
 *The XML export method had to be added into all node classes, which bore the risk of breaking the whole application if any bugs slipped through along with the change.*
 
 Besides, he questioned whether it makes sense to have the XML export code within the node classes. The primary job of these classes was to work with geodata. The XML export behavior would look alien there.
@@ -58,7 +57,7 @@ foreach (Node node in graph)
 
 You might ask, why don’t we use method overloading? That’s when you give all methods the same name, even if they support different sets of parameters. Unfortunately, even assuming that our programming language supports it at all (as Java and C# do), it won’t help us. Since the exact class of a node object is unknown in advance, the overloading mechanism won’t be able to determine the correct method to execute. It’ll default to the method that takes an object of the base `Node` class.
 
-However, the Visitor pattern addresses this problem. It uses a technique called [Double Dispatch](https://refactoring.guru/design-patterns/visitor-double-dispatch), which helps to execute the proper method on an object without cumbersome conditionals. Instead of letting the client select a proper version of the method to call, how about we delegate this choice to objects we’re passing to the visitor as an argument? Since the objects know their own classes, they’ll be able to pick a proper method on the visitor less awkwardly. They “accept” a visitor and tell it what visiting method should be executed.
+However, the Visitor pattern addresses this problem. It uses a technique called Double Dispatch, which helps to execute the proper method on an object without cumbersome conditionals. Instead of letting the client select a proper version of the method to call, how about we delegate this choice to objects we’re passing to the visitor as an argument? Since the objects know their own classes, they’ll be able to pick a proper method on the visitor less awkwardly. They “accept” a visitor and tell it what visiting method should be executed.
 
 ```text
 // Client code
@@ -84,7 +83,7 @@ Now, if we extract a common interface for all visitors, all existing nodes can w
 
 ## Real-World Analogy
 
-![Insurance agent](https://refactoring.guru/images/patterns/content/visitor/visitor-comic-1.png?id=7ee4fa8800f7c4df4e1aa3b1aca2b7f1)
+![Insurance agent](#)
 *A good insurance agent is always ready to offer different policies to various types of organizations.*
 
 Imagine a seasoned insurance agent who’s eager to get new customers. He can visit every building in a neighborhood, trying to sell insurance to everyone he meets. Depending on the type of organization that occupies the building, he can offer specialized insurance policies:
@@ -95,20 +94,20 @@ Imagine a seasoned insurance agent who’s eager to get new customers. He can vi
 
 ## Structure
 
-![Structure of the Visitor design pattern](https://refactoring.guru/images/patterns/diagrams/visitor/structure-en.png?id=34126311c4e0d5c9fbb970595d2f1777)
-![Structure of the Visitor design pattern](https://refactoring.guru/images/patterns/diagrams/visitor/structure-en-indexed.png?id=5896a26c1b13364872b585022f29f29c)
+![Structure of the Visitor design pattern](#)
+![Structure of the Visitor design pattern](#)
 
 1. The **Visitor** interface declares a set of visiting methods that can take concrete elements of an object structure as arguments. These methods may have the same names if the program is written in a language that supports overloading, but the type of their parameters must be different.
 2. Each **Concrete Visitor** implements several versions of the same behaviors, tailored for different concrete element classes.
 3. The **Element** interface declares a method for “accepting” visitors. This method should have one parameter declared with the type of the visitor interface.
 4. Each **Concrete Element** must implement the acceptance method. The purpose of this method is to redirect the call to the proper visitor’s method corresponding to the current element class. Be aware that even if a base element class implements this method, all subclasses must still override this method in their own classes and call the appropriate method on the visitor object.
-5. The **Client** usually represents a collection or some other complex object (for example, a [Composite](https://refactoring.guru/design-patterns/composite) tree). Usually, clients aren’t aware of all the concrete element classes because they work with objects from that collection via some abstract interface.
+5. The **Client** usually represents a collection or some other complex object (for example, a [Composite](Composite.md) tree). Usually, clients aren’t aware of all the concrete element classes because they work with objects from that collection via some abstract interface.
 
 ## Pseudocode
 
 In this example, the **Visitor** pattern adds XML export support to the class hierarchy of geometric shapes.
 
-![Structure of the Visitor pattern example](https://refactoring.guru/images/patterns/diagrams/visitor/example.png?id=d66acd1b9096c47db17ab3bb82b54a59)
+![Structure of the Visitor pattern example](#)
 *Exporting various types of objects into XML format via a visitor object.*
 
 ```text
@@ -196,7 +195,7 @@ class Application is
             shape.accept(exportVisitor)
 ```
 
-If you wonder why we need the `accept` method in this example, my article [Visitor and Double Dispatch](https://refactoring.guru/design-patterns/visitor-double-dispatch) addresses this question in detail.
+If you wonder why we need the `accept` method in this example, my article Visitor and Double Dispatch addresses this question in detail.
 
 ## Applicability
 
@@ -233,16 +232,14 @@ You can extract this behavior into a separate visitor class and implement only t
 
 ## Relations with Other Patterns
 
-- You can treat [Visitor](https://refactoring.guru/design-patterns/visitor) as a powerful version of the [Command](https://refactoring.guru/design-patterns/command) pattern. Its objects can execute operations over various objects of different classes.
-- You can use [Visitor](https://refactoring.guru/design-patterns/visitor) to execute an operation over an entire [Composite](https://refactoring.guru/design-patterns/composite) tree.
-- You can use [Visitor](https://refactoring.guru/design-patterns/visitor) along with [Iterator](https://refactoring.guru/design-patterns/iterator) to traverse a complex data structure and execute some operation over its elements, even if they all have different classes.
-
-## Code Examples
-
-[![Visitor in C#](https://refactoring.guru/images/patterns/icons/csharp.svg?id=b27a4903b6b50c8cbd368dcd6ae98e16)](https://refactoring.guru/design-patterns/visitor/csharp/example) [![Visitor in C++](https://refactoring.guru/images/patterns/icons/cpp.svg?id=be3550836c99b8033a08b75fc673a5b7)](https://refactoring.guru/design-patterns/visitor/cpp/example) [![Visitor in Go](https://refactoring.guru/images/patterns/icons/go.svg?id=f0a9a581979dc4c7bafd53c0b977d71d)](https://refactoring.guru/design-patterns/visitor/go/example) [![Visitor in Java](https://refactoring.guru/images/patterns/icons/java.svg?id=e6d87e2dca08c953fe3acd1275ed4f4e)](https://refactoring.guru/design-patterns/visitor/java/example) [![Visitor in PHP](https://refactoring.guru/images/patterns/icons/php.svg?id=be1906eb26b71ec1d3b93720d6156618)](https://refactoring.guru/design-patterns/visitor/php/example) [![Visitor in Python](https://refactoring.guru/images/patterns/icons/python.svg?id=72f27ffae2c2ca4c5fc5e04067752c03)](https://refactoring.guru/design-patterns/visitor/python/example) [![Visitor in Ruby](https://refactoring.guru/images/patterns/icons/ruby.svg?id=b065b718c914bf8e960ef731600be1eb)](https://refactoring.guru/design-patterns/visitor/ruby/example) [![Visitor in Rust](https://refactoring.guru/images/patterns/icons/rust.svg?id=1f5698a4b5ae23fe79413511747e4a87)](https://refactoring.guru/design-patterns/visitor/rust/example) [![Visitor in Swift](https://refactoring.guru/images/patterns/icons/swift.svg?id=f2be7216067bbab04eb5e6266717472b)](https://refactoring.guru/design-patterns/visitor/swift/example) [![Visitor in TypeScript](https://refactoring.guru/images/patterns/icons/typescript.svg?id=cc924113167a27649825dbabb9669779)](https://refactoring.guru/design-patterns/visitor/typescript/example)
+- You can treat [Visitor](#) as a powerful version of the [Command](Command.md) pattern. Its objects can execute operations over various objects of different classes.
+- You can use [Visitor](#) to execute an operation over an entire [Composite](Composite.md) tree.
+- You can use [Visitor](#) along with [Iterator](Iterator.md) to traverse a complex data structure and execute some operation over its elements, even if they all have different classes.
 
 ## Extra Content
 
-- Puzzled why we can’t simply replace the Visitor pattern with method overloading? Read my article [Visitor and Double Dispatch](https://refactoring.guru/design-patterns/visitor-double-dispatch) to learn about the nasty details.
+- Puzzled why we can’t simply replace the Visitor pattern with method overloading? Read my article Visitor and Double Dispatch to learn about the nasty details.
+
+## Code Examples
 
 Internal examples for this pattern: [Rust example](Visitor/Rust/Example.md)

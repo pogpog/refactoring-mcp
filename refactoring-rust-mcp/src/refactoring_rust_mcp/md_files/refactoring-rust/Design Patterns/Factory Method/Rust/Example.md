@@ -19,7 +19,7 @@ This example illustrates how to organize a GUI framework into independent module
 
 The `app` is a client application that can use several implementations of the GUI framework, depending on the current environment or configuration. However, most of the app code doesn’t depend on specific types of GUI elements. All client code works with GUI elements through abstract interfaces defined by the `gui` module.
 
-The [Abstract Factory example](https://refactoring.guru/design-patterns/abstract-factory/rust/example) demonstrates an even greater separation of a factory interface and its implementations.
+The [Abstract Factory example](../../Abstract%20Factory.md) demonstrates an even greater separation of a factory interface and its implementations.
 
 #### gui.rs: Product & Creator
 
